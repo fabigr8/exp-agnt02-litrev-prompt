@@ -9,7 +9,7 @@ Fill every `TBD` and commit with tag `prereg-v1.0` **before the pilot is run**. 
 | Conditions | C0 baseline, C9 generic skim-then-read, CF length-matched filler, C1 SQ3R, C7 THIEVES, C8 SPE |
 | Tasks | T2 held-out QA, T3 key-fact extraction, T4 planted errors |
 | T4 copies | modified papers for all 6 conditions; unmodified control copies for C0 and C1 only |
-| Papers | 4: one empirical, one theory, one review, one long report; each from a different domain; published 2026-11-02 to 2026-11-15 (`data/SEARCH_PROTOCOL.md`) |
+| Papers | 4: one empirical, one theory, one review, one long report; each from a different domain; first posted on or after 2026-09-01 (`data/SEARCH_PROTOCOL.md`) |
 | Samples | 2 per paper x condition x task |
 | Calls per model | 160 (T2 48, T3 48, T4 64), plus judge calls. 4 hosted models + 1 local model, about 800 test calls |
 | Analysis | Descriptive, per paper and per condition, each model compared only with itself. Four case studies; no category-level or significance claims. Report C0 vs C9 vs CF to separate structure from the generic instruction |
@@ -44,10 +44,12 @@ Slugs were copied from the URLs you gave and are not yet confirmed against the p
 | Temperature | TBD (config default 0.7) | Judge: 0. Some models may ignore or reject it |
 | Max output tokens | TBD (config default 4096) | Same for all conditions within a model |
 | Agreement thresholds | weighted kappa >= 0.6; T3 recall correlation >= 0.8 | Suggested values; confirm. Applied to a fixed small human-scored set (size TBD, decide before the pilot) |
-| Contamination rule | Fresh papers are the main control; closed-book probe optional | If run: flag a paper when closed-book T2 accuracy > 50% |
+| Model training cut-off dates | TBD | Record each model's vendor-stated cut-off; papers must post-date them for the freshness control to hold |
+| Contamination rule | Fresh papers (first posted >= 2026-09-01) are the main control; closed-book probe optional | If run: flag a paper when closed-book T2 accuracy > 50% |
 | C0 wording | T1 task text "Read this paper and summarize it." is not used in the Lean design | C0 gets only the task prompt for T2-T4 |
 | Stage 2 | Optional | If more papers or ablations are added later, decide before seeing stage-1 results and record it here |
 
 ## Changelog
 
 - 2026-11-15: Lean design adopted (cut from 10 conditions, 4 tasks, 3 samples, 16 papers). OpenRouter adopted as the API provider for hosted models. Earlier draft decisions (direct Anthropic/OpenAI/Google APIs, 4 papers per category, 3 samples) are superseded.
+- 2026-11-15: Paper window relaxed to first posted on or after 2026-09-01 (see `data/SEARCH_PROTOCOL.md` v1.3).

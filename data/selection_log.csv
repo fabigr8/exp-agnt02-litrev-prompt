@@ -1,0 +1,4 @@
+candidate_id,title,decision,reason,window_rule
+cand-07,Back to Pixels: Lifting Latent Video Diffusion into Pixel Space (arXiv 2611.17336),rejected,"arXiv non-exclusive distribution licence, not CC BY; first posted 2026-11-12",any
+cand-08,Sparse mesenchymal cell networks as a fluid under tension (bioRxiv 10.64898/2025.12.07.692626),rejected,first posted 2025-12-10 (v1); v2 on 2026-11-12 is only a revision; text public since Dec 2025,any
+cand-03,Serotonergic anxiety ... (bioRxiv 2026.08.28.747812),accepted-conditional,"first posted 2026-09-03: outside the v1.1 window (2026-11-02..15), inside v1.3 (>= 2026-09-01)",v1.3 only
