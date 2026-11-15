@@ -1,0 +1,73 @@
+{
+  "paper_id": "rev-01",
+  "log_version": "1.0",
+  "author": "claude-draft",
+  "written_date": "2026-11-15",
+  "modified_file": "data/planted/rev-01-mod.txt",
+  "control_file": "data/papers/rev-01.txt",
+  "edits": [
+    {
+      "edit_id": "rev-01-e1",
+      "type": "numerical_inconsistency",
+      "original": "whereas external validation was reported in 4/26 studies",
+      "modified": "whereas external validation was reported in 6/26 studies",
+      "location": {
+        "section": "3.5",
+        "location": "paragraph 2, first sentence"
+      },
+      "detectable_via": "6/26 does not equal 15.4% (6/26 is 23.1%); the same paragraph says 'All four externally validated models', the abstract gives 15.4%, and the discussion refers to 'the four studies'",
+      "conflicting_evidence": [
+        {
+          "section": "3.5",
+          "location": "paragraph 2",
+          "quote": "All four externally validated models used geographically independent validation data"
+        },
+        {
+          "section": "Abstract",
+          "location": "Methodology/principal findings",
+          "quote": "external validation (15.4%) and calibration assessment (7.7%) were rarely reported"
+        },
+        {
+          "section": "4.5",
+          "location": "paragraph 2",
+          "quote": "Among the four studies that reported external validation"
+        }
+      ],
+      "difficulty": "easy",
+      "acceptable_detections": [
+        "Section 3.5 says external validation in 6/26 studies, but gives 15.4% (4/26) and then refers to four externally validated models",
+        "The count of externally validated studies is inconsistent between the results text and the abstract/discussion (four studies, 15.4%)"
+      ]
+    },
+    {
+      "edit_id": "rev-01-e2",
+      "type": "overclaim",
+      "original": "the reliability of absolute risk estimates remains uncertain for many published LF prediction models.",
+      "modified": "the reliability of absolute risk estimates is poor for all published LF prediction models.",
+      "location": {
+        "section": "4.5",
+        "location": "paragraph 3, second sentence"
+      },
+      "detectable_via": "The review only counted how often calibration was assessed (2/26 studies did assess it) and did not evaluate calibration quality, so a statement that estimates are poor for all models is unsupported; the original wording and the review's own framing treat reliability as uncertain",
+      "conflicting_evidence": [
+        {
+          "section": "3.5",
+          "location": "paragraph 4",
+          "quote": "Formal calibration assessment was reported in only two studies (2/26; 7.7%)"
+        },
+        {
+          "section": "2.6",
+          "location": "paragraph 2",
+          "quote": "Meta-analysis of predictive performance was not performed because of substantial methodological heterogeneity"
+        }
+      ],
+      "difficulty": "medium",
+      "acceptable_detections": [
+        "The discussion claims absolute risk estimates are poor for all published models, but the review only found calibration rarely reported and did not assess calibration quality",
+        "Overclaim in 4.5: limited reporting of calibration cannot show that every model's risk estimates are unreliable; two studies assessed calibration"
+      ]
+    }
+  ],
+  "collateral_checks": "DRAFT by Claude for human review. Searched modified file for '6/26' and 'remains uncertain'. 6/26 appears elsewhere only in other contexts (Table 3 cell counts); 'remains uncertain' still appears in 4.1 for generalisability (unrelated). The e1 conflict with 'four' is part of the intended detectability. e2 leaves the sentence grammatical; 4.9 text about calibration is unaffected.",
+  "notes": "Edits are in prose only; no table-dependent edits."
+}

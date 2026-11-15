@@ -1,0 +1,222 @@
+{
+  "paper_id": "rev-01",
+  "key_version": "1.0",
+  "author": "claude-draft",
+  "written_date": "2026-11-15",
+  "category": "review",
+  "questions": [
+    {
+      "qid": "rev-01-q01",
+      "type": "factual",
+      "question": "How does the review define a study's overall risk-of-bias judgement as 'high' when applying PROBAST?",
+      "answer": "A study was classified as high risk overall when at least one of the PROBAST domains was judged as high or unclear risk.",
+      "accepted_variants": [
+        "at least one domain rated high or unclear",
+        "any single domain at high or unclear risk"
+      ],
+      "required_points": [],
+      "evidence": {
+        "section": "2.5",
+        "location": "paragraph 1",
+        "quote": "a study was classified as having high risk when at least one PROBAST domain was judged as high or unclear risk"
+      },
+      "needs_sections": [
+        "2.5"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "llm_judge",
+      "partial_credit": null
+    },
+    {
+      "qid": "rev-01-q02",
+      "type": "numerical",
+      "question": "In the study selection, how many full-text articles were assessed for eligibility, and how many of these were excluded?",
+      "answer": "147 full-text articles were assessed and 121 were excluded.",
+      "accepted_variants": [
+        "147 assessed, 121 excluded"
+      ],
+      "required_points": [
+        "147 assessed",
+        "121 excluded"
+      ],
+      "evidence": {
+        "section": "3.1",
+        "location": "paragraph 1",
+        "quote": "A total of 147 full-text articles were assessed for eligibility, of which 121 were excluded"
+      },
+      "needs_sections": [
+        "3.1"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if only one of the two numbers is correct"
+    },
+    {
+      "qid": "rev-01-q03",
+      "type": "numerical",
+      "question": "In the PROBAST analysis domain, all 26 studies were rated high or unclear risk. How many were rated high and how many unclear?",
+      "answer": "11 studies at high risk and 15 at unclear risk.",
+      "accepted_variants": [
+        "11 high, 15 unclear",
+        "42.3% high and 57.7% unclear"
+      ],
+      "required_points": [
+        "11 high",
+        "15 unclear"
+      ],
+      "evidence": {
+        "section": "3.8",
+        "location": "paragraph 3",
+        "quote": "comprising 11 studies at high risk and 15 at unclear risk"
+      },
+      "needs_sections": [
+        "3.8"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if only one of the two numbers is correct"
+    },
+    {
+      "qid": "rev-01-q04",
+      "type": "factual",
+      "question": "Which bibliographic databases were searched, and on what date was the final literature search conducted?",
+      "answer": "Scopus, Web of Science, PubMed and Google Scholar; the final search was on 9 January 2026.",
+      "accepted_variants": [
+        "Scopus, WoS, PubMed, Google Scholar; 9 Jan 2026"
+      ],
+      "required_points": [
+        "Scopus, Web of Science, PubMed, Google Scholar",
+        "9 January 2026"
+      ],
+      "evidence": {
+        "section": "2.2",
+        "location": "paragraph 1",
+        "quote": "The final literature search was conducted on 9 January 2026."
+      },
+      "needs_sections": [
+        "2.2"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if the databases are correct but the date is missing or wrong, or vice versa"
+    },
+    {
+      "qid": "rev-01-q05",
+      "type": "factual",
+      "question": "What kind of independent data did the externally validated models use, and did any study validate externally across time periods?",
+      "answer": "All four used geographically independent validation data (new sites, districts, communities or villages); none reported temporal external validation.",
+      "accepted_variants": [
+        "geographic external validation only; no temporal validation"
+      ],
+      "required_points": [
+        "geographically independent data",
+        "no temporal external validation"
+      ],
+      "evidence": {
+        "section": "3.5",
+        "location": "paragraph 3",
+        "quote": "none reported temporal external validation across distinct epidemiological or programme periods"
+      },
+      "needs_sections": [
+        "3.5"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if only one point is present"
+    },
+    {
+      "qid": "rev-01-q06",
+      "type": "location",
+      "question": "Where do the authors acknowledge that inter-reviewer agreement was not quantified, and what exactly do they say was not calculated?",
+      "answer": "In the limitations paragraph at the end of Section 4.10 (Implications for future research); inter-reviewer agreement statistics such as Cohen's kappa were not calculated.",
+      "accepted_variants": [
+        "limitations paragraph in the discussion; kappa not calculated"
+      ],
+      "required_points": [
+        "limitations paragraph at end of Section 4.10 / discussion",
+        "agreement statistics (e.g. Cohen's kappa) not calculated"
+      ],
+      "evidence": {
+        "section": "4.10",
+        "location": "final paragraph",
+        "quote": "inter-reviewer agreement statistics (e.g., Cohen’s κ) were not calculated"
+      },
+      "needs_sections": [
+        "4.10"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if the statement is correct but the location is missing or wrong"
+    },
+    {
+      "qid": "rev-01-q07",
+      "type": "synthesis",
+      "question": "Why did the review not pool model performance, and what two other assessments were consequently left out? Combine the methods description with the discussion of outcome heterogeneity.",
+      "answer": "No meta-analysis of predictive performance was done because of substantial methodological heterogeneity (populations, outcome definitions, predictors, modelling approaches, validation methods, performance measures; outcome definitions and validation practices stressed in the discussion). Consequently publication bias and certainty of evidence were not formally assessed.",
+      "accepted_variants": [],
+      "required_points": [
+        "no meta-analysis of performance",
+        "substantial heterogeneity (including outcome definitions / validation practices)",
+        "publication bias and certainty of evidence not assessed"
+      ],
+      "evidence": {
+        "section": "2.6, 4.8",
+        "location": "2.6 paragraph 2; 4.8 paragraph 3",
+        "quote": "Meta-analysis of predictive performance was not performed because of substantial methodological heterogeneity"
+      },
+      "needs_sections": [
+        "2.6",
+        "4.8"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if at least two of three points are present"
+    },
+    {
+      "qid": "rev-01-q08",
+      "type": "synthesis",
+      "question": "How does the reported frequency of calibration assessment relate to the authors' interpretation of why calibration matters for programmes? Include the example they give.",
+      "answer": "Only 2 of 26 studies (7.7%) formally assessed calibration, so the reliability of absolute risk estimates is uncertain for many models; the authors illustrate that a poorly calibrated model predicting 30% antigen prevalence where the true prevalence is 10% could lead to unnecessary extra MDA rounds or delayed elimination verification.",
+      "accepted_variants": [],
+      "required_points": [
+        "2/26 studies (7.7%) assessed calibration",
+        "absolute risk estimates uncertain",
+        "30% predicted vs 10% true prevalence example leading to unnecessary MDA or delayed verification"
+      ],
+      "evidence": {
+        "section": "3.5, 4.5",
+        "location": "3.5 paragraph 4; 4.5 paragraph 3",
+        "quote": "Formal calibration assessment was reported in only two studies (2/26; 7.7%)"
+      },
+      "needs_sections": [
+        "3.5",
+        "4.5"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if at least two of three points are present"
+    },
+    {
+      "qid": "rev-01-q09",
+      "type": "absence",
+      "question": "Does the paper present a funnel plot, Egger's test or a GRADE certainty-of-evidence rating? If so, what did it find?",
+      "answer": "No. The paper reports none of these; it states that publication bias and certainty of evidence were not formally assessed.",
+      "accepted_variants": [
+        "not reported; publication bias and certainty of evidence were not formally assessed"
+      ],
+      "required_points": [
+        "states none of these is reported"
+      ],
+      "evidence": {
+        "section": "full text",
+        "location": "searched for 'funnel', 'Egger', 'GRADE'; no matches",
+        "quote": ""
+      },
+      "needs_sections": [],
+      "answerable_from_abstract": false,
+      "scoring": "llm_judge",
+      "partial_credit": null
+    }
+  ],
+  "notes": "DRAFT by Claude for human review. Evidence quotes for q08 and q07 point to one of the two sections only; second section described in location. q09 reference answer is consistent with the explicit statement in 2.6 that publication bias and certainty of evidence were not formally assessed (grep terms: funnel, Egger, GRADE have 0 hits case-insensitive). q05 'location' wording: 3.5 paragraph numbering approximate."
+}

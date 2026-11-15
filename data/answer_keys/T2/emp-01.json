@@ -1,0 +1,218 @@
+{
+  "paper_id": "emp-01",
+  "key_version": "1.0",
+  "author": "claude-draft",
+  "written_date": "2026-11-15",
+  "category": "empirical",
+  "questions": [
+    {
+      "qid": "emp-01-q01",
+      "type": "factual",
+      "question": "How did the authors make the aversive version of the swimming plus-maze different from the standard version, according to the Methods?",
+      "answer": "The platforms were 3D printed from translucent resin (aversive SPM) instead of white resin (standard SPM).",
+      "accepted_variants": [
+        "translucent instead of white resin",
+        "translucent platform"
+      ],
+      "required_points": [],
+      "evidence": {
+        "section": "Methods: Swimming plus-maze test",
+        "location": "paragraph 1",
+        "quote": "platforms were 3D printed from either white resin (standard SPM) or translucent resin (aversive SPM)"
+      },
+      "needs_sections": [
+        "Methods: Swimming plus-maze test"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "llm_judge",
+      "partial_credit": null
+    },
+    {
+      "qid": "emp-01-q02",
+      "type": "factual",
+      "question": "In the chemogenetic DRN ablation, what animals served as the sham controls and what did they receive?",
+      "answer": "Their mCherry-negative siblings (non-nitroreductase-expressing larvae), which received the same metronidazole (MTZ) treatment.",
+      "accepted_variants": [
+        "mCherry-negative siblings given MTZ",
+        "siblings lacking the transgene treated with MTZ"
+      ],
+      "required_points": [],
+      "evidence": {
+        "section": "Methods: Chemogenetic DRN ablation",
+        "location": "paragraph 1",
+        "quote": "whereas their mCherry-negative siblings received the same MTZ treatment as sham controls"
+      },
+      "needs_sections": [
+        "Methods: Chemogenetic DRN ablation"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "llm_judge",
+      "partial_credit": null
+    },
+    {
+      "qid": "emp-01-q03",
+      "type": "factual",
+      "question": "Which two brain regions were both among the 10 anxiety-aligned regions and among the strongest lower-HC-selective predictors of DRN ablation?",
+      "answer": "The dopaminergic cluster 4/5 (posterior tuberculum and hypothalamus) and the oxytocinergic Oxtl cluster 4 (hypothalamus).",
+      "accepted_variants": [
+        "dopaminergic cluster 4/5 and oxytocinergic cluster 4"
+      ],
+      "required_points": [
+        "dopaminergic cluster 4/5",
+        "oxytocinergic (Oxtl) cluster 4"
+      ],
+      "evidence": {
+        "section": "Results: Experiment 2.2",
+        "location": "paragraph 6",
+        "quote": "the dopaminergic cluster 4/5, which is located in the posterior tuberculum and hypothalamus, and the neighboring oxytocinergic Oxtl cluster 4"
+      },
+      "needs_sections": [
+        "Results: Experiment 2.2"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if only the dopaminergic cluster is named"
+    },
+    {
+      "qid": "emp-01-q04",
+      "type": "numerical",
+      "question": "In the linear mixed model analysis of Experiment 2.2, in what percentage of CNS regions did DRN ablation significantly reduce activity in the lower-HC group?",
+      "answer": "14%",
+      "accepted_variants": [
+        "14 percent",
+        "14% of regions"
+      ],
+      "required_points": [],
+      "evidence": {
+        "section": "Results: Experiment 2.2 (LMM analysis)",
+        "location": "paragraph 3",
+        "quote": "DRN ablation significantly reduced activity in 56%, 14%, and 6% of CNS regions"
+      },
+      "needs_sections": [
+        "Results: Experiment 2.2"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "exact_numeric_tolerance:0",
+      "partial_credit": null
+    },
+    {
+      "qid": "emp-01-q05",
+      "type": "numerical",
+      "question": "How many permutations did each Random Forest model run, according to the Methods?",
+      "answer": "4000",
+      "accepted_variants": [
+        "4,000",
+        "4000 permutations"
+      ],
+      "required_points": [],
+      "evidence": {
+        "section": "Methods: Random Forest and pattern analysis",
+        "location": "paragraph 2",
+        "quote": "each running 4000 permutations"
+      },
+      "needs_sections": [
+        "Methods: Random Forest and pattern analysis"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "exact_numeric_tolerance:0",
+      "partial_credit": null
+    },
+    {
+      "qid": "emp-01-q06",
+      "type": "location",
+      "question": "Which results subsection reports an independent-cohort replication of the low-HC effects, and which effect was replicated and which was not?",
+      "answer": "Experiment 1 (Developmental exposure to hydrocortisone induces concentration-dependent anxiety): the anxiety-like effects were replicated, the locomotor effects were not.",
+      "accepted_variants": [
+        "Experiment 1; anxiety replicated but not locomotion"
+      ],
+      "required_points": [
+        "Experiment 1",
+        "anxiety-like effects replicated",
+        "locomotor effects not replicated"
+      ],
+      "evidence": {
+        "section": "Results: Experiment 1",
+        "location": "paragraph 3",
+        "quote": "The anxiety-like, but not locomotor, effects of lower-HC exposure were replicated in an independent cohort"
+      },
+      "needs_sections": [
+        "Results: Experiment 1"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if the two effects are correct but the subsection is not named, or the subsection is correct but only one effect is given"
+    },
+    {
+      "qid": "emp-01-q07",
+      "type": "synthesis",
+      "question": "How did the higher-HC anxiety phenotype differ from the lower-HC phenotype in test context and DRN dependence, and how do the authors interpret the shift from lower to higher HC in the Discussion?",
+      "answer": "Lower HC produced anxiety in both standard and aversive tests that was rescued by DRN ablation; higher HC produced anxiety only in the aversive test and was unaffected by DRN ablation. The authors interpret higher stress as shifting anxiety from context-general to context-dependent, altering the threshold at which anxiety is behaviorally expressed.",
+      "accepted_variants": [],
+      "required_points": [
+        "lower HC: anxiety in both tests, DRN-dependent",
+        "higher HC: anxiety only under aversive test, DRN-independent",
+        "Discussion: stronger stress shifts anxiety from context-general to context-dependent / alters expression threshold"
+      ],
+      "evidence": {
+        "section": "Results: Experiment 2.1; Discussion: Stress intensity determines the form of anxiety",
+        "location": "Exp 2.1 paragraphs 2-3; Discussion paragraph 1",
+        "quote": "an anxiogenic effect of the higher-HC exposure only emerged under the more aversive testing conditions"
+      },
+      "needs_sections": [
+        "Results: Experiment 2.1",
+        "Discussion: Stress intensity determines the form of anxiety"
+      ],
+      "answerable_from_abstract": true,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if at least two of three required points are present"
+    },
+    {
+      "qid": "emp-01-q08",
+      "type": "synthesis",
+      "question": "How do the whole-brain activity findings and the dopamine antagonist experiment relate, and what caveat do the authors attach to the dopaminergic region?",
+      "answer": "Whole-brain mapping flagged dopaminergic cluster 4/5 as anxiety-aligned after DRN ablation; the D1 antagonist (but not the D2 antagonist) then abolished the anxiolytic effect of ablation. The authors caution that the activity analysis does not establish a causal role of this population in anxiolysis.",
+      "accepted_variants": [],
+      "required_points": [
+        "dopaminergic cluster 4/5 identified by activity analysis",
+        "D1 but not D2 antagonism abolished the anxiolytic effect of DRN ablation",
+        "activity analysis does not establish causal role for the cluster"
+      ],
+      "evidence": {
+        "section": "Results: Experiment 3; Discussion: A downstream dopaminergic component of DRN-dependent anxiety",
+        "location": "Exp 3 paragraph 2; Discussion paragraph 1",
+        "quote": "This anxiolytic effect of DRN ablation was abolished by D1, but not D2, receptor blockade"
+      },
+      "needs_sections": [
+        "Results: Experiment 2.2",
+        "Results: Experiment 3",
+        "Discussion: A downstream dopaminergic component of DRN-dependent anxiety"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if at least two of three required points are present"
+    },
+    {
+      "qid": "emp-01-q09",
+      "type": "absence",
+      "question": "Does the paper directly measure dopamine or serotonin concentrations in the larval brain (for example by chromatography)? If so, what was found?",
+      "answer": "No. The paper reports no direct neurochemical measurement of dopamine or serotonin levels; activity is inferred from pERK/tERK and pharmacology.",
+      "accepted_variants": [
+        "the paper does not report direct neurotransmitter measurements",
+        "not addressed"
+      ],
+      "required_points": [
+        "states that no direct measurement of dopamine or serotonin concentrations is reported"
+      ],
+      "evidence": {
+        "section": "full text",
+        "location": "searched for 'HPLC', 'chromatography', 'dopamine levels', 'serotonin levels', 'microdialysis'; no matches",
+        "quote": ""
+      },
+      "needs_sections": [],
+      "answerable_from_abstract": false,
+      "scoring": "llm_judge",
+      "partial_credit": null
+    }
+  ],
+  "notes": "DRAFT by Claude for human review. Paper has internal quirks (e.g. HC treatment window stated as 6-12 dpf in Results vs 6-13 dpf in Methods; test days stated differently in Results and Methods) so no question depends on those. q7/q8 evidence quote is from one of the sections only."
+}

@@ -1,0 +1,159 @@
+{
+  "paper_id": "the-01",
+  "key_version": "1.0",
+  "author": "claude-draft",
+  "written_date": "2026-11-15",
+  "category": "theory",
+  "items": [
+    {
+      "key_id": "the-01-k01",
+      "field": "research_question",
+      "statement": "The paper aims to extend energy-based distributional balance in sampling to designs with prescribed unequal inclusion probabilities.",
+      "weight": 1,
+      "evidence": {
+        "section": "Abstract",
+        "location": "sentence 3",
+        "quote": "We extend energy-based distributional balance to prescribed unequal inclusion probabilities"
+      },
+      "specifics_required": [
+        "unequal (prescribed) inclusion probabilities",
+        "energy-based distributional balance"
+      ]
+    },
+    {
+      "key_id": "the-01-k02",
+      "field": "method",
+      "statement": "The proposed algorithm repeatedly exchanges units between randomly paired candidate samples, accepting only exchanges that lower the candidates' average energy distance.",
+      "weight": 1,
+      "evidence": {
+        "section": "Abstract",
+        "location": "sentence 5",
+        "quote": "exchanges units between randomly paired candidate samples without increasing their average energy distance"
+      },
+      "specifics_required": [
+        "exchange of units between randomly paired candidates",
+        "average energy distance is reduced"
+      ]
+    },
+    {
+      "key_id": "the-01-k03",
+      "field": "method",
+      "statement": "The initial candidate collection consists of J systematic samples taken from a randomly ordered population.",
+      "weight": 1,
+      "evidence": {
+        "section": "3.1",
+        "location": "paragraph 2",
+        "quote": "Construct J systematic samples with starts"
+      },
+      "specifics_required": [
+        "J systematic samples",
+        "random population ordering"
+      ]
+    },
+    {
+      "key_id": "the-01-k04",
+      "field": "main_result",
+      "statement": "Under a regularity condition, the design variance of the Horvitz-Thompson estimator is bounded above by a quantity driven by the expected energy distance.",
+      "weight": 2,
+      "evidence": {
+        "section": "Abstract",
+        "location": "sentence 4",
+        "quote": "we establish an upper bound on the design variance of the Horvitz–Thompson estimator in terms of the expected energy distance"
+      },
+      "specifics_required": [
+        "upper bound on HT design variance",
+        "expressed via expected energy distance"
+      ]
+    },
+    {
+      "key_id": "the-01-k05",
+      "field": "main_result",
+      "statement": "With random initialization and uniform selection of a final candidate, the procedure preserves the prescribed first-order inclusion probabilities.",
+      "weight": 2,
+      "evidence": {
+        "section": "Abstract",
+        "location": "sentence 6",
+        "quote": "the procedure preserves the prescribed first-order inclusion probabilities"
+      },
+      "specifics_required": [
+        "first-order inclusion probabilities preserved",
+        "requires random initialization and uniform final selection"
+      ]
+    },
+    {
+      "key_id": "the-01-k06",
+      "field": "main_result",
+      "statement": "In the Meuse unequal-probability simulations, DBD-PE had the lowest RRMSE in all four comparisons, roughly 10-17% below the better of LPM and Lcube.",
+      "weight": 1,
+      "evidence": {
+        "section": "4.2",
+        "location": "paragraph after Table 2",
+        "quote": "DBD-PE had the lowest reported RRMSE in all four comparisons, approximately 10–17% below the lower of the LPM and Lcube RRMSEs"
+      },
+      "specifics_required": [
+        "lowest RRMSE in all four comparisons",
+        "about 10-17% below the better of LPM and Lcube"
+      ]
+    },
+    {
+      "key_id": "the-01-k07",
+      "field": "contribution",
+      "statement": "The authors define an energy-distance criterion that compares the empirical sample distribution with an inclusion-probability-weighted population distribution.",
+      "weight": 1,
+      "evidence": {
+        "section": "1",
+        "location": "contribution bullet 1",
+        "quote": "We define an energy-distance criterion comparing the empirical sample distribution with"
+      },
+      "specifics_required": [
+        "inclusion-probability-weighted population distribution as the comparison target"
+      ]
+    },
+    {
+      "key_id": "the-01-k08",
+      "field": "definitions_assumptions",
+      "statement": "The variance bound assumes that the study values divided by their inclusion probabilities equal a constant plus a function lying in the reproducing kernel Hilbert space of the Euclidean energy kernel, a regularity condition relating them to the auxiliaries.",
+      "weight": 1,
+      "evidence": {
+        "section": "2.3",
+        "location": "paragraph 1",
+        "quote": "we impose a regularity condition on the relationship between the expanded study values"
+      },
+      "specifics_required": [
+        "study values divided by inclusion probabilities",
+        "constant plus RKHS function of auxiliaries"
+      ]
+    },
+    {
+      "key_id": "the-01-k09",
+      "field": "limitations",
+      "statement": "The authors state that the unequal-probability evaluation covers only a single population (the Meuse data), so how broadly the gains apply remains to be assessed.",
+      "weight": 1,
+      "evidence": {
+        "section": "5",
+        "location": "paragraph 2",
+        "quote": "Extending the unequal-probability evaluation beyond the single population examined here"
+      },
+      "specifics_required": [
+        "single real population (Meuse)",
+        "generality of gains not yet assessed"
+      ]
+    },
+    {
+      "key_id": "the-01-k10",
+      "field": "limitations",
+      "statement": "The authors note that the pairwise exchange algorithm is not guaranteed to find a global minimum of the expected energy distance.",
+      "weight": 1,
+      "evidence": {
+        "section": "2.4",
+        "location": "final paragraph",
+        "quote": "but is not guaranteed to find a global minimum"
+      },
+      "specifics_required": [
+        "no guarantee of global minimum"
+      ]
+    }
+  ],
+  "limitations_stated": true,
+  "notes": "DRAFT by Claude for human review. Avoids tables and equations; k06 numbers come from prose. Only one definitions_assumptions item (guide says 2-3) because the 10-item cap was reached; consider swapping k07 or k03 if a second definition item is preferred."
+}

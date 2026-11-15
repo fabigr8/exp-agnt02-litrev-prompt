@@ -1,0 +1,159 @@
+{
+  "paper_id": "rev-01",
+  "key_version": "1.0",
+  "author": "claude-draft",
+  "written_date": "2026-11-15",
+  "category": "review",
+  "items": [
+    {
+      "key_id": "rev-01-k01",
+      "field": "research_question",
+      "statement": "The review aims to characterise published LF risk prediction models in terms of modelling approaches, predictor domains, validation practices, performance assessment and methodological quality.",
+      "weight": 1,
+      "evidence": {
+        "section": "1",
+        "location": "final paragraph",
+        "quote": "this systematic review aims to systematically characterise published LF risk prediction models"
+      },
+      "specifics_required": [
+        "approaches, predictors, validation, performance, quality"
+      ]
+    },
+    {
+      "key_id": "rev-01-k02",
+      "field": "method",
+      "statement": "The review followed PRISMA, extracted data with the CHARMS framework and assessed risk of bias with PROBAST.",
+      "weight": 1,
+      "evidence": {
+        "section": "2.1",
+        "location": "paragraph 1",
+        "quote": "risk of bias was assessed using the Prediction model Risk Of Bias ASsessment Tool (PROBAST)"
+      },
+      "specifics_required": [
+        "PRISMA",
+        "CHARMS",
+        "PROBAST"
+      ]
+    },
+    {
+      "key_id": "rev-01-k03",
+      "field": "method",
+      "statement": "Findings were synthesised descriptively and no meta-analysis of performance was done, because of substantial methodological heterogeneity among studies.",
+      "weight": 1,
+      "evidence": {
+        "section": "2.6",
+        "location": "paragraph 2",
+        "quote": "Meta-analysis of predictive performance was not performed because of substantial methodological heterogeneity"
+      },
+      "specifics_required": [
+        "no meta-analysis",
+        "heterogeneity as reason"
+      ]
+    },
+    {
+      "key_id": "rev-01-k04",
+      "field": "scope_data",
+      "statement": "Twenty-six studies published between 2000 and 2025 were included.",
+      "weight": 1,
+      "evidence": {
+        "section": "3.1",
+        "location": "paragraph 1",
+        "quote": "Ultimately, 26 studies met the eligibility criteria"
+      },
+      "specifics_required": [
+        "26 studies",
+        "2000-2025"
+      ]
+    },
+    {
+      "key_id": "rev-01-k05",
+      "field": "main_result",
+      "statement": "Environmental (76.9%) and climatic (73.1%) predictors were the most used domains, while socio-demographic (57.7%) and programmatic and vector-related (7.7% each) predictors were used less often.",
+      "weight": 1,
+      "evidence": {
+        "section": "3.3",
+        "location": "paragraph 1",
+        "quote": "Environmental predictors were the most frequently incorporated domain (20/26; 76.9%), followed by climatic predictors (19/26; 73.1%)"
+      },
+      "specifics_required": [
+        "environmental and climatic dominate",
+        "socio-demographic less common; programmatic and vector rare"
+      ]
+    },
+    {
+      "key_id": "rev-01-k06",
+      "field": "main_result",
+      "statement": "External validation was rarely reported (4 of 26 studies, 15.4%), with internal validation the predominant approach.",
+      "weight": 2,
+      "evidence": {
+        "section": "3.5",
+        "location": "paragraph 2",
+        "quote": "external validation was reported in 4/26 studies"
+      },
+      "specifics_required": [
+        "4/26 or 15.4%",
+        "rare external vs predominant internal"
+      ]
+    },
+    {
+      "key_id": "rev-01-k07",
+      "field": "main_result",
+      "statement": "Formal calibration assessment was reported in only 2 of 26 studies (7.7%).",
+      "weight": 1,
+      "evidence": {
+        "section": "3.5",
+        "location": "paragraph 4",
+        "quote": "Formal calibration assessment was reported in only two studies (2/26; 7.7%)"
+      },
+      "specifics_required": [
+        "2/26 or 7.7%"
+      ]
+    },
+    {
+      "key_id": "rev-01-k08",
+      "field": "main_result",
+      "statement": "All 26 studies were judged at high or unclear risk of bias in the PROBAST analysis domain, so all were rated high overall risk of bias.",
+      "weight": 2,
+      "evidence": {
+        "section": "3.8",
+        "location": "paragraph 3",
+        "quote": "all studies were judged to have high or unclear risk of bias in the analysis domain (26/26; 100.0%)"
+      },
+      "specifics_required": [
+        "all 26 studies",
+        "analysis domain",
+        "overall high risk"
+      ]
+    },
+    {
+      "key_id": "rev-01-k09",
+      "field": "contribution",
+      "statement": "The authors present the review as the first comprehensive methodological synthesis of LF risk prediction models using established appraisal frameworks.",
+      "weight": 1,
+      "evidence": {
+        "section": "5",
+        "location": "paragraph 1",
+        "quote": "provides the first comprehensive methodological synthesis of LF risk prediction models"
+      },
+      "specifics_required": [
+        "first methodological synthesis"
+      ]
+    },
+    {
+      "key_id": "rev-01-k10",
+      "field": "limitations",
+      "statement": "The authors note that only peer-reviewed, English-language studies were included, potentially excluding other languages, grey literature and operational reports.",
+      "weight": 1,
+      "evidence": {
+        "section": "4.10",
+        "location": "final paragraph",
+        "quote": "only peer-reviewed studies published in the English language were included"
+      },
+      "specifics_required": [
+        "peer-reviewed and English only"
+      ]
+    }
+  ],
+  "limitations_stated": true,
+  "notes": "DRAFT by Claude for human review. Review length ~12.5k tokens (8-10 items). Other authors-stated limitations (not registered in PROSPERO, no inter-reviewer kappa, indexing bias, publication bias not assessed) omitted to keep count; table-based content avoided. Items 3 and 10 quotes may span a line break."
+}

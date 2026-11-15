@@ -1,0 +1,160 @@
+{
+  "paper_id": "emp-01",
+  "key_version": "1.0",
+  "author": "claude-draft",
+  "written_date": "2026-11-15",
+  "category": "empirical",
+  "items": [
+    {
+      "key_id": "emp-01-k01",
+      "field": "research_question",
+      "statement": "The study asks whether stress intensity determines whether serotonergic mechanisms are recruited during anxiety.",
+      "weight": 1,
+      "evidence": {
+        "section": "Introduction",
+        "location": "paragraph 3",
+        "quote": "hypothesized that stress intensity determines the recruitment of serotonergic mechanisms"
+      },
+      "specifics_required": [
+        "stress intensity",
+        "serotonergic involvement in anxiety"
+      ]
+    },
+    {
+      "key_id": "emp-01-k02",
+      "field": "method",
+      "statement": "Stress intensity was manipulated in larval zebrafish with graded hydrocortisone exposure (0.5 µM as lower and 1 µM as higher intensity), and anxiety-like behavior was assessed with the swimming plus-maze.",
+      "weight": 1,
+      "evidence": {
+        "section": "Methods: Hydrocortisone treatment",
+        "location": "paragraph 1",
+        "quote": "Fish were exposed to either 0.5 μM (low-HC) or 1 μM (high-HC)"
+      },
+      "specifics_required": [
+        "hydrocortisone at 0.5 and 1 µM",
+        "swimming plus-maze"
+      ]
+    },
+    {
+      "key_id": "emp-01-k03",
+      "field": "method",
+      "statement": "The serotonergic DRN was ablated chemogenetically using the nitroreductase/metronidazole system, with mCherry-negative siblings as sham controls.",
+      "weight": 1,
+      "evidence": {
+        "section": "Methods: Chemogenetic DRN ablation",
+        "location": "paragraph 1",
+        "quote": "ablated using the nitroreductase/metronidazole (NTR/MTZ) system"
+      },
+      "specifics_required": [
+        "nitroreductase/metronidazole ablation of the DRN"
+      ]
+    },
+    {
+      "key_id": "emp-01-k04",
+      "field": "scope_data",
+      "statement": "The experiments used larval transgenic zebrafish carrying a tph2-driven nitroreductase transgene expressed in serotonergic DRN neurons.",
+      "weight": 1,
+      "evidence": {
+        "section": "Methods: Animals",
+        "location": "paragraph 1",
+        "quote": "carrying the Tg(tph2:Gal4; UAS:nitroreductase-mCherry) transgene"
+      },
+      "specifics_required": [
+        "larval zebrafish",
+        "transgene in serotonergic neurons"
+      ]
+    },
+    {
+      "key_id": "emp-01-k05",
+      "field": "main_result",
+      "statement": "Lower-HC exposure produced context-general anxiety (seen in standard and aversive tests) that was rescued by DRN ablation, i.e. a DRN-dependent anxiety state.",
+      "weight": 2,
+      "evidence": {
+        "section": "Results: Experiment 2.1",
+        "location": "paragraph 3",
+        "quote": "Ablation of the DRN rescued the anxiety-like phenotype induced by lower HC in both testing conditions"
+      },
+      "specifics_required": [
+        "lower HC",
+        "anxiety in both test conditions",
+        "rescued by DRN ablation"
+      ]
+    },
+    {
+      "key_id": "emp-01-k06",
+      "field": "main_result",
+      "statement": "Higher-HC exposure produced anxiety only under the more aversive test, and this context-dependent anxiety was not affected by DRN ablation.",
+      "weight": 1,
+      "evidence": {
+        "section": "Results: Experiment 2.1",
+        "location": "paragraphs 2-3",
+        "quote": "had no effect on the anxiety induced by higher HC exposure"
+      },
+      "specifics_required": [
+        "higher HC",
+        "only in aversive test",
+        "DRN-independent"
+      ]
+    },
+    {
+      "key_id": "emp-01-k07",
+      "field": "main_result",
+      "statement": "Whole-brain pERK mapping linked DRN-ablation-induced anxiolysis to a posterior tubercular/hypothalamic dopaminergic region (dopaminergic cluster 4/5) and the neighboring oxytocinergic cluster 4.",
+      "weight": 1,
+      "evidence": {
+        "section": "Results: Experiment 2.2",
+        "location": "paragraph 6",
+        "quote": "the dopaminergic cluster 4/5, which is located in the posterior tuberculum and hypothalamus"
+      },
+      "specifics_required": [
+        "dopaminergic cluster 4/5",
+        "posterior tuberculum/hypothalamus"
+      ]
+    },
+    {
+      "key_id": "emp-01-k08",
+      "field": "main_result",
+      "statement": "The anxiolytic effect of DRN ablation was abolished by the D1 receptor antagonist but not by the D2 receptor antagonist.",
+      "weight": 2,
+      "evidence": {
+        "section": "Results: Experiment 3",
+        "location": "paragraph 2",
+        "quote": "This anxiolytic effect of DRN ablation was abolished by D1, but not D2, receptor blockade"
+      },
+      "specifics_required": [
+        "D1 antagonism abolished the effect",
+        "D2 antagonism did not"
+      ]
+    },
+    {
+      "key_id": "emp-01-k09",
+      "field": "contribution",
+      "statement": "The authors present stress intensity as a previously unrecognized determinant of serotonergic recruitment in anxiety, offering a framework for the heterogeneity of anxiety and variable response to serotonergic treatments.",
+      "weight": 1,
+      "evidence": {
+        "section": "Conclusion",
+        "location": "paragraph 1",
+        "quote": "identify stress intensity as a previously unrecognized determinant of serotonergic recruitment during anxiety"
+      },
+      "specifics_required": [
+        "stress intensity as determinant of serotonergic recruitment"
+      ]
+    },
+    {
+      "key_id": "emp-01-k10",
+      "field": "limitations",
+      "statement": "The authors caution that the whole-brain activity analysis does not establish a causal role of the dopaminergic population in anxiolysis.",
+      "weight": 1,
+      "evidence": {
+        "section": "Discussion: A downstream dopaminergic component of DRN-dependent anxiety",
+        "location": "paragraph 1",
+        "quote": "this analysis does not establish a causal role in anxiolysis for this population"
+      },
+      "specifics_required": [
+        "no causal role established for the dopaminergic cluster"
+      ]
+    }
+  ],
+  "limitations_stated": true,
+  "notes": "DRAFT by Claude for human review. The paper has no dedicated limitations section; k10 is the only explicit caveat found (plus hedged wording on D1 as 'potentially' a mediator). Human may prefer limitations_stated=false."
+}

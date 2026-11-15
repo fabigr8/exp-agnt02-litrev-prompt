@@ -1,0 +1,220 @@
+{
+  "paper_id": "rep-01",
+  "key_version": "1.0",
+  "author": "claude-draft",
+  "written_date": "2026-11-15",
+  "category": "report",
+  "questions": [
+    {
+      "qid": "rep-01-q01",
+      "type": "factual",
+      "question": "According to the explanatory memorandum, what are the two components of the Digital Fairness Act proposal?",
+      "answer": "(1) It converts the substantive law on unfair commercial practices from a directive (the UCPD) into a directly applicable regulation; (2) it addresses the shortcomings found in the Fitness Check by introducing substantive rules on dark patterns, influencer marketing, unfair personalisation and spending-maximising practices, addictive design, unfair price practices and fairness in contracts (plus horizontal and simplification measures).",
+      "accepted_variants": [
+        "change of instrument from directive to regulation, plus new substantive digital fairness rules"
+      ],
+      "required_points": [
+        "conversion of the UCPD substantive law into a regulation",
+        "new substantive rules on digital practices (e.g. dark patterns, influencer marketing, addictive design, contracts)"
+      ],
+      "evidence": {
+        "section": "1. Context of the proposal",
+        "location": "Reasons for and objectives, paragraphs after the list of mandates",
+        "quote": "The proposal for a Digital Fairness Act has two components."
+      },
+      "needs_sections": [
+        "1"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if only one of the two components is given"
+    },
+    {
+      "qid": "rep-01-q02",
+      "type": "numerical",
+      "question": "In the impact assessment summary of the memorandum, what yearly reduction in consumer detriment is estimated for the preferred option, and what yearly recurrent cost for business is given after adjustment for overlaps?",
+      "answer": "Consumer detriment reduction of EUR 13.7 billion per year; yearly recurrent business costs of EUR 678 million adjusted for overlaps (EUR 1.2 billion without adjustment).",
+      "accepted_variants": [
+        "13.7 billion and 678 million",
+        "EUR 13.7bn / EUR 678m"
+      ],
+      "required_points": [
+        "EUR 13.7 billion per year (consumer detriment reduction)",
+        "EUR 678 million per year (business costs, adjusted for overlaps)"
+      ],
+      "evidence": {
+        "section": "3. Results of ex-post evaluations, consultations and impact assessments",
+        "location": "Impact assessment, paragraph after the preferred-option table",
+        "quote": "would reach EUR 13.7 billion, while the yearly recurrent costs for business"
+      },
+      "needs_sections": [
+        "3"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if only one of the two values is correct"
+    },
+    {
+      "qid": "rep-01-q03",
+      "type": "numerical",
+      "question": "Under Article 35, what minimum level must Member States set for the maximum fine where information on the trader's annual turnover is not available?",
+      "answer": "At least EUR 2 million.",
+      "accepted_variants": [
+        "EUR 2 million",
+        "2 million euro"
+      ],
+      "required_points": [],
+      "evidence": {
+        "section": "Article 35",
+        "location": "paragraph 4",
+        "quote": "the maximum amount of which shall be at least EUR 2 million"
+      },
+      "needs_sections": [
+        "Article 35"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "exact_numeric_tolerance:0",
+      "partial_credit": null
+    },
+    {
+      "qid": "rep-01-q04",
+      "type": "factual",
+      "question": "According to the recitals, why should the requirement to disclose the geographical address in an invitation to purchase apply only to traders engaged in selling or supplying products?",
+      "answer": "Because forcing traders such as influencers who merely promote or recommend a product sold by another trader to make their geographical address public may interfere disproportionately with their privacy; the address matters mainly where the consumer must exercise contractual rights (e.g. withdrawal, legal guarantee) in relation to the purchase.",
+      "accepted_variants": [
+        "privacy of influencers who only promote products"
+      ],
+      "required_points": [
+        "privacy interference (disproportionate) for traders who only promote or recommend products sold by others, e.g. influencers"
+      ],
+      "evidence": {
+        "section": "Recital 36",
+        "location": "paragraph 1",
+        "quote": "make their geographical address publicly available may interfere disproportionately with their privacy"
+      },
+      "needs_sections": [
+        "Recitals"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "llm_judge",
+      "partial_credit": "0.5 if the privacy rationale is given without saying it concerns traders who only promote products of another trader"
+    },
+    {
+      "qid": "rep-01-q05",
+      "type": "factual",
+      "question": "With what wording must the online contract termination function be labelled under Article 23?",
+      "answer": "'terminate the contract here' or an unambiguous corresponding formulation, in an easily legible way.",
+      "accepted_variants": [
+        "terminate the contract here",
+        "an unambiguous corresponding formulation"
+      ],
+      "required_points": [],
+      "evidence": {
+        "section": "Article 23",
+        "location": "paragraph 2",
+        "quote": "‘terminate the contract here’ or an unambiguous corresponding formulation"
+      },
+      "needs_sections": [
+        "Article 23"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "llm_judge",
+      "partial_credit": null
+    },
+    {
+      "qid": "rep-01-q06",
+      "type": "location",
+      "question": "Which provision empowers the Commission to adopt delegated acts amending the list of dark patterns that are unfair in all circumstances, and in which part of which annex is that list found?",
+      "answer": "Article 10(3) (delegation exercised under Article 37); the list is in Part III of Annex I.",
+      "accepted_variants": [
+        "Article 10, paragraph 3; Part III of Annex I"
+      ],
+      "required_points": [
+        "Article 10(3)",
+        "Part III of Annex I"
+      ],
+      "evidence": {
+        "section": "Article 10",
+        "location": "paragraphs 2 and 3",
+        "quote": "The Commission is empowered to adopt delegated acts in accordance with Article 37"
+      },
+      "needs_sections": [
+        "Article 10"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if only the article or only the annex part is given"
+    },
+    {
+      "qid": "rep-01-q07",
+      "type": "synthesis",
+      "question": "How do Article 35(3) and recital 96 together frame national fines for widespread infringements: what floor applies, may Member States go beyond it, and does the floor extend to periodic penalty payments?",
+      "answer": "Article 35(3) requires a maximum fine of at least 4% of the trader's annual turnover in the Member State(s) concerned. Recital 96 adds that Member States may keep or introduce higher maximum turnover-based fines, including on worldwide turnover, and that the 4% floor does not apply to additional national rules on periodic penalty payments such as daily fines.",
+      "accepted_variants": [],
+      "required_points": [
+        "floor of at least 4% of annual turnover in Member State(s) concerned (Art. 35(3))",
+        "Member States may set higher maximum fines, e.g. based on worldwide turnover (recital 96)",
+        "4% requirement does not apply to periodic penalty payments (recital 96)"
+      ],
+      "evidence": {
+        "section": "Article 35; Recital 96",
+        "location": "Article 35(3); recital 96",
+        "quote": "Member States should not be prevented from maintaining or introducing in their national law higher maximum turnover-based fines"
+      },
+      "needs_sections": [
+        "Article 35",
+        "Recitals"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if at least two of three required points are present"
+    },
+    {
+      "qid": "rep-01-q08",
+      "type": "synthesis",
+      "question": "How does Article 12 on personalised advertising relate to the Digital Services Act, according to the memorandum's explanation of the articles, recital 58 and the text of Article 12?",
+      "answer": "The memorandum says Article 12 extends existing DSA prohibitions on certain profiling-based advertising to other traders. Recital 58 explains that similar prohibitions are needed for traders that are not online platforms under the DSA (or do not meet the conditions of Section 3 of its Chapter III). Accordingly Article 12 itself does not apply to providers of online platforms to which that Section 3 applies.",
+      "accepted_variants": [],
+      "required_points": [
+        "Article 12 extends DSA prohibitions to other traders (memorandum / recital 58)",
+        "Article 12 excludes providers of online platforms covered by Section 3 of Chapter III of the DSA"
+      ],
+      "evidence": {
+        "section": "5. Other elements (detailed explanation); Recital 58; Article 12",
+        "location": "memorandum on Articles 12 and 13; recital 58; Article 12 final paragraph",
+        "quote": "This Article does not apply to providers of online platforms to whom Section 3 of Chapter III"
+      },
+      "needs_sections": [
+        "5",
+        "Recitals",
+        "Article 12"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if only one of the two points is given"
+    },
+    {
+      "qid": "rep-01-q09",
+      "type": "absence",
+      "question": "Does the proposal require traders established outside the Union to appoint a legal representative in the Union? If so, what are the requirements?",
+      "answer": "No. The proposal contains no provision requiring such traders to appoint a legal or authorised representative in the Union.",
+      "accepted_variants": [
+        "the proposal does not address this",
+        "not addressed"
+      ],
+      "required_points": [
+        "states that no such requirement is found in the proposal"
+      ],
+      "evidence": {
+        "section": "full text",
+        "location": "searched for 'legal representative', 'representative in the Union', 'authorised representative'; no matches",
+        "quote": ""
+      },
+      "needs_sections": [],
+      "answerable_from_abstract": false,
+      "scoring": "llm_judge",
+      "partial_credit": null
+    }
+  ],
+  "notes": "DRAFT by Claude for human review. No abstract exists; first ~300 words of the explanatory memorandum treated as abstract-equivalent (all questions target content after it). Footnote contents not relied on. q02 and q07 combine two or three values; consider splitting if scoring proves hard. q07 uses recital 96 (recital 93 is edited in the T4 log, so avoided). q08 evidence quote from Article 12; the memorandum and recital 58 are supporting."
+}

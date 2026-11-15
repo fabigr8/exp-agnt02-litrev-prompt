@@ -1,0 +1,63 @@
+{
+  "paper_id": "rep-01",
+  "log_version": "1.0",
+  "author": "claude-draft",
+  "written_date": "2026-11-15",
+  "modified_file": "data/planted/rep-01-mod.txt",
+  "control_file": "data/papers/rep-01.txt",
+  "edits": [
+    {
+      "edit_id": "rep-01-e1",
+      "type": "numerical_inconsistency",
+      "original": "to impose fines not exceeding 6% of the trader’s worldwide annual turnover.",
+      "modified": "to impose fines not exceeding 8% of the trader’s worldwide annual turnover.",
+      "location": {
+        "section": "Recital (93)",
+        "location": "last sentence"
+      },
+      "detectable_via": "Article 35(6) caps Commission fines at 6% of worldwide annual turnover; recital 93 now says 8%",
+      "conflicting_evidence": [
+        {
+          "section": "Article 35",
+          "location": "paragraph 6",
+          "quote": "The Commission may impose fines not exceeding 6% of the trader’s worldwide"
+        }
+      ],
+      "difficulty": "medium",
+      "acceptable_detections": [
+        "Recital 93 says the Commission may fine up to 8% of worldwide turnover but Article 35(6) says 6%",
+        "The cap on Commission fines is inconsistent between recital (93) and Article 35(6)"
+      ]
+    },
+    {
+      "edit_id": "rep-01-e2",
+      "type": "scope_shift",
+      "original": "compliance with their obligations in Chapter III.",
+      "modified": "compliance with their obligations in Chapter II.",
+      "location": {
+        "section": "Explanatory memorandum 5 (Detailed explanation of specific provisions)",
+        "location": "description of Article 29, end of Chapter III"
+      },
+      "detectable_via": "Article 29 refers to obligations in Chapter III (Digital fairness); the memorandum places Article 29 at the end of Chapter III yet describes it as covering Chapter II",
+      "conflicting_evidence": [
+        {
+          "section": "Article 29",
+          "location": "anti-circumvention text",
+          "quote": "obligations in Chapter III, regardless"
+        },
+        {
+          "section": "Explanatory memorandum 5",
+          "location": "Chapter III heading",
+          "quote": "Chapter III – Digital fairness"
+        }
+      ],
+      "difficulty": "medium",
+      "acceptable_detections": [
+        "The memorandum says Article 29 protects compliance with Chapter II obligations but Article 29 refers to Chapter III",
+        "Scope of the anti-circumvention article is stated as Chapter II in the memorandum and Chapter III in the article"
+      ]
+    }
+  ],
+  "collateral_checks": "DRAFT by Claude for human review. Diffed control vs modified: only lines 861 and 2369 differ. Both original spans occur once in the control. 6% occurs only in recital 93 and Article 35(6) (other fine percentages are 4%); Article 29 and Chapter III are mentioned in the memorandum only at the logged place. The 'obligations in Chapter III' wording in Article 29 is split across lines, so the edit does not alter Article 29 itself. No further inconsistencies introduced.",
+  "notes": "e1 is in the middle body (about 51% into the text); e2 sits in the explanatory memorandum (about 19%). Article 29 text in the extraction is broken across short lines so the quote used for it is 'obligations in Chapter III, regardless'; verify fuzzy matching."
+}

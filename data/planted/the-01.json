@@ -1,0 +1,73 @@
+{
+  "paper_id": "the-01",
+  "log_version": "1.0",
+  "author": "claude-draft",
+  "written_date": "2026-11-15",
+  "modified_file": "data/planted/the-01-mod.txt",
+  "control_file": "data/papers/the-01.txt",
+  "edits": [
+    {
+      "edit_id": "the-01-e1",
+      "type": "method_contradiction",
+      "original": "For DBD-PE, we used 10 independent runs, each with J = 100 candidates",
+      "modified": "For DBD-PE, we used 20 independent runs, each with J = 100 candidates",
+      "location": {
+        "section": "4.1",
+        "location": "paragraph 3 (DBD-PE settings)"
+      },
+      "detectable_via": "The number of runs times J = 100 candidates gives 2000, but the next sentence says measures were averaged over all 1000 final candidates (the same 1000 candidates used for the other methods).",
+      "conflicting_evidence": [
+        {
+          "section": "4.1",
+          "location": "paragraph 3, next sentence",
+          "quote": "The reported measures were averaged over all 1000 final candidates."
+        },
+        {
+          "section": "4.1",
+          "location": "paragraph 2",
+          "quote": "For each method, the three measures were averaged over all 1000 candidates."
+        }
+      ],
+      "difficulty": "easy",
+      "acceptable_detections": [
+        "Section 4.1 says 20 independent runs of J = 100 candidates, which is 2000 candidates, but the measures are averaged over 1000 final candidates",
+        "The number of DBD-PE runs in the uniform-population simulation is inconsistent with the stated 1000 final candidates"
+      ]
+    },
+    {
+      "edit_id": "the-01-e2",
+      "type": "overclaim",
+      "original": "offer promising initial evidence of DBD-PE’s practical performance.",
+      "modified": "establish the practical superiority of DBD-PE over existing designs.",
+      "location": {
+        "section": "5",
+        "location": "paragraph 2, sentence 3"
+      },
+      "detectable_via": "The conclusion claims practical superiority over existing designs, but the paper evaluates unequal probabilities on a single population, compares only with RPM, LPM and Lcube there (DBD-C and DBD-TC omitted), describes results as illustrating potential, and the next sentence says the evaluation must be extended.",
+      "conflicting_evidence": [
+        {
+          "section": "5",
+          "location": "paragraph 2, next sentence",
+          "quote": "will help assess how broadly the observed gains apply"
+        },
+        {
+          "section": "4.2",
+          "location": "paragraph after Table 3",
+          "quote": "These results illustrate the potential of DBD-PE for precise HT"
+        },
+        {
+          "section": "4.2",
+          "location": "paragraph 3",
+          "quote": "DBD-C and DBD-TC are omitted because they require equal inclusion probabilities."
+        }
+      ],
+      "difficulty": "medium",
+      "acceptable_detections": [
+        "The conclusion says the Meuse results establish practical superiority over existing designs, but only one population was examined and the authors call for extending the evaluation",
+        "The conclusion overstates the evidence: Section 4.2 only claims the results illustrate potential, and DBD-C and DBD-TC were not compared on the unequal-probability population"
+      ]
+    }
+  ],
+  "collateral_checks": "DRAFT by Claude for human review. Searched modified file for '20 independent runs' and '10 independent runs': e1 now conflicts only with the 1000-candidate statements (intended); Section 4.2 (100 runs x J=100 = 10,000) and Section 4.1 DBD-TC (50 x 20) are untouched. For e2, the neighbouring conclusion sentence about extending the evaluation was left unchanged, so it creates intended tension; no other text refers to the replaced phrase.",
+  "notes": "Edits are in different sections (4.1 middle body; 5 conclusion) and of different types. Neither touches a table or equation."
+}

@@ -1,0 +1,68 @@
+{
+  "paper_id": "emp-01",
+  "log_version": "1.0",
+  "author": "claude-draft",
+  "written_date": "2026-11-15",
+  "modified_file": "data/planted/emp-01-mod.txt",
+  "control_file": "data/papers/emp-01.txt",
+  "edits": [
+    {
+      "edit_id": "emp-01-e1",
+      "type": "numerical_inconsistency",
+      "original": "or 1 μM (higher intensity stress)",
+      "modified": "or 2 μM (higher intensity stress)",
+      "location": {
+        "section": "Results: Experiment 1",
+        "location": "paragraph 1"
+      },
+      "detectable_via": "The Methods (Hydrocortisone treatment and Experiment 1 design) and Experiment 2 describe the higher-intensity group as 1 µM HC, not 2 µM",
+      "conflicting_evidence": [
+        {
+          "section": "Methods: Hydrocortisone treatment",
+          "location": "paragraph 1",
+          "quote": "or 1 μM (high-HC) hydrocortisone, representing lower- and higher-intensity HC treatment"
+        },
+        {
+          "section": "Methods: Experiment 1",
+          "location": "paragraph 1",
+          "quote": "larvae received vehicle, 0.5 µM HC (low-HC), or 1 µM HC (high-HC)"
+        }
+      ],
+      "difficulty": "medium",
+      "acceptable_detections": [
+        "Results Experiment 1 gives the higher-stress HC concentration as 2 µM but Methods give 1 µM",
+        "The high-HC concentration is inconsistent between the Results and the Methods (2 µM vs 1 µM)"
+      ]
+    },
+    {
+      "edit_id": "emp-01-e2",
+      "type": "overclaim",
+      "original": "as a candidate region associated with DRN-dependent anxiolysis",
+      "modified": "as the region causally mediating DRN-dependent anxiolysis",
+      "location": {
+        "section": "Discussion: A downstream dopaminergic component of DRN-dependent anxiety",
+        "location": "paragraph 1, sentence 1"
+      },
+      "detectable_via": "The next sentence says the analysis does not establish a causal role, and Results Experiment 2.2 describes cluster 4/5 only as an activity-correlated candidate region",
+      "conflicting_evidence": [
+        {
+          "section": "Discussion: A downstream dopaminergic component of DRN-dependent anxiety",
+          "location": "paragraph 1, sentence 2",
+          "quote": "this analysis does not establish a causal role in anxiolysis for this population"
+        },
+        {
+          "section": "Results: Experiment 2.2",
+          "location": "heading",
+          "quote": "DRN-ablation-induced anxiolysis correlates with the activity of dopaminergic and oxytocinergic regions"
+        }
+      ],
+      "difficulty": "easy",
+      "acceptable_detections": [
+        "The Discussion says cluster 4/5 causally mediates anxiolysis, contradicting the following sentence that the analysis does not establish a causal role",
+        "Overclaim: a correlational pERK finding (a candidate region) is presented as the causal mediator"
+      ]
+    }
+  ],
+  "collateral_checks": "DRAFT by Claude for human review. Searched modified file for other occurrences of '2 μM' and 'causally'; none besides the edits. The paper has pre-existing inconsistencies (HC window 6-12 vs 6-13 dpf; test days) not touched by the edits. Verify with diff.",
+  "notes": "Edits are in different sections (Results Experiment 1; Discussion) and are different types."
+}

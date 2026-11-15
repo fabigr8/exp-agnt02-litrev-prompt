@@ -1,0 +1,228 @@
+{
+  "paper_id": "the-01",
+  "key_version": "1.0",
+  "author": "claude-draft",
+  "written_date": "2026-11-15",
+  "category": "theory",
+  "questions": [
+    {
+      "qid": "the-01-q01",
+      "type": "factual",
+      "question": "According to the paper, how is the initial collection of candidate samples constructed, and what do the candidates share as a result?",
+      "answer": "The population is randomly ordered and J systematic samples are drawn from that ordering with equally spaced starts sharing one random offset; the candidates are therefore dependent because they share the population ordering and random offset.",
+      "accepted_variants": [
+        "J systematic samples from a randomly ordered population",
+        "candidates share ordering and random offset"
+      ],
+      "required_points": [
+        "J systematic samples from a randomly ordered population",
+        "candidates are dependent because they share the ordering and random offset"
+      ],
+      "evidence": {
+        "section": "3.1",
+        "location": "paragraph 2",
+        "quote": "The candidates are dependent because they share the population ordering and random offset."
+      },
+      "needs_sections": [
+        "3.1"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if only one of the two points is given"
+    },
+    {
+      "qid": "the-01-q02",
+      "type": "factual",
+      "question": "For which special choice of neighborhood size does the paper say the local mean variance estimator becomes identical to a standard textbook estimator, and which estimator is that?",
+      "answer": "When the neighborhood size k equals the sample size n (under equal inclusion probabilities), it is algebraically identical to the usual variance estimator for a total under simple random sampling without replacement.",
+      "accepted_variants": [
+        "k = n",
+        "SRSWOR variance estimator for a total"
+      ],
+      "required_points": [
+        "k equals n",
+        "usual variance estimator for a total under simple random sampling without replacement"
+      ],
+      "evidence": {
+        "section": "3.3",
+        "location": "paragraph after the equal-probability formula",
+        "quote": "it is algebraically identical to the usual variance estimator for a total under simple random sampling without replacement"
+      },
+      "needs_sections": [
+        "3.3"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if only one point is given"
+    },
+    {
+      "qid": "the-01-q03",
+      "type": "factual",
+      "question": "In the Meuse population evaluation, what variable are the unequal inclusion probabilities made proportional to?",
+      "answer": "Copper concentration.",
+      "accepted_variants": [
+        "copper",
+        "the copper concentration of each unit"
+      ],
+      "required_points": [],
+      "evidence": {
+        "section": "4.2",
+        "location": "paragraph 2",
+        "quote": "We select samples of size n = 20 with inclusion probabilities proportional to copper"
+      },
+      "needs_sections": [
+        "4.2"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "exact",
+      "partial_credit": null
+    },
+    {
+      "qid": "the-01-q04",
+      "type": "numerical",
+      "question": "In the Meuse simulation, how many independent DBD-PE runs were used, how many candidates did each run have (J), and how many final candidates were evaluated in total?",
+      "answer": "100 independent runs, J = 100 candidates per run, giving 10,000 final candidates in total.",
+      "accepted_variants": [
+        "100 runs; J = 100; 10,000 candidates",
+        "10,000 final candidates from 100 runs of 100 candidates each"
+      ],
+      "required_points": [
+        "100 independent runs",
+        "J = 100 candidates per run",
+        "10,000 final candidates"
+      ],
+      "evidence": {
+        "section": "4.2",
+        "location": "paragraph after Table 1 notes (before Table 2 discussion)",
+        "quote": "For DBD-PE, we evaluated all 10,000 final candidates from 100 independent runs,"
+      },
+      "needs_sections": [
+        "4.2"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if two of the three values are correct"
+    },
+    {
+      "qid": "the-01-q05",
+      "type": "numerical",
+      "question": "In the variance-estimation results for Meuse Setting B, what nominal-95% confidence interval coverage does DBD-PE achieve for the lead total and for the zinc total?",
+      "answer": "97.3% for lead and 96.9% for zinc.",
+      "accepted_variants": [
+        "lead 97.3%, zinc 96.9%",
+        "97.3 and 96.9"
+      ],
+      "required_points": [
+        "lead 97.3%",
+        "zinc 96.9%"
+      ],
+      "evidence": {
+        "section": "4.3",
+        "location": "paragraph after Tables 4 and 5 introduction",
+        "quote": "with coverage of 97.3% and 96.9%, respectively"
+      },
+      "needs_sections": [
+        "4.3"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if one of the two values is correct and correctly attributed"
+    },
+    {
+      "qid": "the-01-q06",
+      "type": "location",
+      "question": "Which section states that the prescribed inclusion probabilities hold only on average over the random initialization, and what does it say about the probability of selecting a unit conditional on the final candidate collection?",
+      "answer": "Section 3.2 (Proposition 2): conditional on the final collection, a unit's selection probability equals the proportion of candidates containing it, which may differ from its prescribed inclusion probability.",
+      "accepted_variants": [
+        "Proposition 2",
+        "Section 3.2"
+      ],
+      "required_points": [
+        "Section 3.2 / Proposition 2",
+        "conditional probability equals the proportion of candidates containing the unit",
+        "may differ from the prescribed probability"
+      ],
+      "evidence": {
+        "section": "3.2",
+        "location": "Proposition 2",
+        "quote": "Conditional on the final candidate collection, unit i is selected with probability equal to the proportion of candidates containing it"
+      },
+      "needs_sections": [
+        "3.2"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if the section is correct but the conditional statement is missing"
+    },
+    {
+      "qid": "the-01-q07",
+      "type": "synthesis",
+      "question": "Combining the variance-bound section with the algorithm sections, why does the paper not claim that the pairwise exchange design yields the smallest possible design variance of the HT estimator?",
+      "answer": "The bound shows only that minimizing expected energy distance minimizes the variance bound, not necessarily the design variance itself; and the exchange algorithm only reduces the candidate-average energy distance and is not guaranteed to find a global minimum of expected energy distance.",
+      "accepted_variants": [],
+      "required_points": [
+        "minimizing expected energy distance minimizes the variance bound but not necessarily the design variance",
+        "the algorithm is not guaranteed to reach a global minimum of expected energy distance"
+      ],
+      "evidence": {
+        "section": "2.3, 2.4",
+        "location": "2.3 paragraph after Theorem 1; 2.4 final paragraph",
+        "quote": "but does not necessarily minimize the design variance."
+      },
+      "needs_sections": [
+        "2.3",
+        "2.4"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if only one of the two points is given"
+    },
+    {
+      "qid": "the-01-q08",
+      "type": "synthesis",
+      "question": "How do the paper's statements about its variance estimator in Section 3.3 relate to what the numerical results in Section 4.3 show for DBD-PE?",
+      "answer": "Section 3.3 says neither design unbiasedness nor conservativeness is guaranteed for the estimator under the exchange design and that it is assessed numerically; Section 4.3 finds it conservative on average in the Meuse examples, with above-nominal coverage (96.1-96.3% for cadmium), though conservativeness varies across responses.",
+      "accepted_variants": [],
+      "required_points": [
+        "3.3: unbiasedness and conservativeness not guaranteed, assessed numerically",
+        "4.3: conservative on average, above-nominal coverage",
+        "conservativeness varies across responses"
+      ],
+      "evidence": {
+        "section": "3.3, 4.3",
+        "location": "3.3 final paragraph; 4.3 paragraph after Table 5",
+        "quote": "Neither design unbiasedness nor conservativeness is guaranteed for the proposed exchange design."
+      },
+      "needs_sections": [
+        "3.3",
+        "4.3"
+      ],
+      "answerable_from_abstract": false,
+      "scoring": "rubric",
+      "partial_credit": "0.5 if at least two of three points are present"
+    },
+    {
+      "qid": "the-01-q09",
+      "type": "absence",
+      "question": "Does the paper report the running time or computational cost of DBD-PE compared with the other sampling designs? If so, what did it find?",
+      "answer": "No. The paper reports no running time or computational cost comparison.",
+      "accepted_variants": [
+        "the paper does not report computing time",
+        "not addressed"
+      ],
+      "required_points": [
+        "states that no running-time or computational-cost comparison is reported"
+      ],
+      "evidence": {
+        "section": "full text",
+        "location": "searched for 'running time', 'runtime', 'computation time', 'CPU', 'computational cost'; no matches",
+        "quote": ""
+      },
+      "needs_sections": [],
+      "answerable_from_abstract": false,
+      "scoring": "llm_judge",
+      "partial_credit": null
+    }
+  ],
+  "notes": "DRAFT by Claude for human review. All questions avoid tables and equation typesetting (q04/q05 rely on prose statements; q05 numbers appear in the 4.3 prose). q09: only 'computational approach' (intro) contains 'comput'; no timing terms occur. None of the questions is answerable from the abstract alone; q02 and q06 add details absent from it."
+}

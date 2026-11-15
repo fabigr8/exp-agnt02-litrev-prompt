@@ -1,0 +1,246 @@
+{
+  "paper_id": "rep-01",
+  "key_version": "1.0",
+  "author": "claude-draft",
+  "written_date": "2026-11-15",
+  "category": "report",
+  "items": [
+    {
+      "key_id": "rep-01-k01",
+      "field": "research_question",
+      "statement": "The proposal aims to reduce consumer detriment (including for children and vulnerable groups) from problematic digital practices, improve trader compliance and give more harmonised rules for cross-border business.",
+      "weight": 1,
+      "evidence": {
+        "section": "Explanatory memorandum 1 (Context)",
+        "location": "objectives list (This proposal aims to)",
+        "quote": "reduce the detriment that consumers, including children and other vulnerable groups,"
+      },
+      "specifics_required": [
+        "reduce consumer detriment from problematic digital practices"
+      ]
+    },
+    {
+      "key_id": "rep-01-k02",
+      "field": "method",
+      "statement": "The proposal converts the substantive law on unfair commercial practices from a directive into a directly applicable regulation, replacing 27 national transposing regimes.",
+      "weight": 1,
+      "evidence": {
+        "section": "Explanatory memorandum 1 (Context)",
+        "location": "first component",
+        "quote": "it converts the substantive law on unfair commercial practices from a directive into"
+      },
+      "specifics_required": [
+        "directive to regulation",
+        "replaces 27 national regimes"
+      ]
+    },
+    {
+      "key_id": "rep-01-k03",
+      "field": "method",
+      "statement": "The proposal adds substantive rules on dark patterns, influencer marketing, unfair personalisation and spending-maximising practices, addictive design, price practices and fairness in contracts.",
+      "weight": 1,
+      "evidence": {
+        "section": "Explanatory memorandum 1 (Context)",
+        "location": "second component",
+        "quote": "it addresses the shortcomings identified in the Fitness Check by introducing"
+      },
+      "specifics_required": [
+        "new rules on dark patterns, influencer marketing, personalisation, addictive design, pricing and contracts"
+      ]
+    },
+    {
+      "key_id": "rep-01-k04",
+      "field": "contribution",
+      "statement": "The conversion into a regulation is presented as a legal precondition for centralising consumer law enforcement at Union level in specific cases.",
+      "weight": 1,
+      "evidence": {
+        "section": "Explanatory memorandum 1 (Context)",
+        "location": "first component",
+        "quote": "It is also a legal precondition for centralising consumer law enforcement"
+      },
+      "specifics_required": [
+        "precondition for EU-level centralised enforcement"
+      ]
+    },
+    {
+      "key_id": "rep-01-k05",
+      "field": "scope_data",
+      "statement": "The Fitness Check evaluated the Unfair Commercial Practices Directive, the Consumer Rights Directive and Directive 93/13/EEC for the period 2017-2023.",
+      "weight": 1,
+      "evidence": {
+        "section": "Explanatory memorandum 3 (Results of evaluations, consultations, impact assessment)",
+        "location": "ex-post evaluations",
+        "quote": "regulation criteria for the period 2017-2023."
+      },
+      "specifics_required": [
+        "three directives",
+        "period 2017-2023"
+      ]
+    },
+    {
+      "key_id": "rep-01-k06",
+      "field": "scope_data",
+      "statement": "The public consultation received 3 341 responses from consumers, businesses, SMEs, civil society, authorities and academics.",
+      "weight": 1,
+      "evidence": {
+        "section": "Explanatory memorandum 3 (Results of evaluations, consultations, impact assessment)",
+        "location": "stakeholder consultations",
+        "quote": "The public consultation received 3 341 responses from a broad range of stakeholders,"
+      },
+      "specifics_required": [
+        "3 341 responses"
+      ]
+    },
+    {
+      "key_id": "rep-01-k07",
+      "field": "main_result",
+      "statement": "Among the 1 733 responses outside the consumer campaign, 72% supported new binding EU rules on dark patterns (70% for addictive design).",
+      "weight": 1,
+      "evidence": {
+        "section": "Explanatory memorandum 3 (Results of evaluations, consultations, impact assessment)",
+        "location": "stakeholder consultations",
+        "quote": "72% supported new binding EU rules on dark patterns,"
+      },
+      "specifics_required": [
+        "72% for dark patterns",
+        "1 733 responses (excluding campaign)"
+      ]
+    },
+    {
+      "key_id": "rep-01-k08",
+      "field": "main_result",
+      "statement": "The preferred option is expected to reduce financial consumer detriment by EUR 88.4 billion over 2025-2035.",
+      "weight": 2,
+      "evidence": {
+        "section": "Explanatory memorandum 3 (Results of evaluations, consultations, impact assessment)",
+        "location": "impact assessment",
+        "quote": "detriment – of EUR 88.4 billion over the period 2025-2035"
+      },
+      "specifics_required": [
+        "EUR 88.4 billion",
+        "2025-2035",
+        "reduction of detriment"
+      ]
+    },
+    {
+      "key_id": "rep-01-k09",
+      "field": "main_result",
+      "statement": "Yearly recurrent business costs of the preferred option are estimated at EUR 678 million after adjustment for overlaps (EUR 1.2 billion unadjusted).",
+      "weight": 1,
+      "evidence": {
+        "section": "Explanatory memorandum 3 (Results of evaluations, consultations, impact assessment)",
+        "location": "impact assessment",
+        "quote": "EUR 1.2 billion without adjustment and EUR 678 million adjusted"
+      },
+      "specifics_required": [
+        "EUR 678 million adjusted",
+        "EUR 1.2 billion unadjusted"
+      ]
+    },
+    {
+      "key_id": "rep-01-k10",
+      "field": "limitations",
+      "statement": "The Regulatory Scrutiny Board gave a positive opinion with reservations, including methodological shortcomings in quantifications such as revenue effects for businesses and uncertainties about impacts.",
+      "weight": 1,
+      "evidence": {
+        "section": "Explanatory memorandum 3 (Results of evaluations, consultations, impact assessment)",
+        "location": "impact assessment",
+        "quote": "some methodological shortcomings of quantifications, in particular of revenue effects for businesses,"
+      },
+      "specifics_required": [
+        "methodological shortcomings in quantification",
+        "reservations by the Regulatory Scrutiny Board"
+      ]
+    },
+    {
+      "key_id": "rep-01-k11",
+      "field": "recommendations",
+      "statement": "Article 10 lists dark patterns that are unfair in all circumstances in Part III of Annex I, which the Commission may amend by delegated act.",
+      "weight": 1,
+      "evidence": {
+        "section": "Article 10",
+        "location": "paragraphs 2-3",
+        "quote": "Part III of Annex I contains a list of dark patterns which shall in all circumstances be"
+      },
+      "specifics_required": [
+        "list in Part III of Annex I",
+        "unfair in all circumstances"
+      ]
+    },
+    {
+      "key_id": "rep-01-k12",
+      "field": "recommendations",
+      "statement": "Article 11 requires influencer marketing to be disclosed explicitly with the terms 'advertisement' or 'commercial collaboration'.",
+      "weight": 1,
+      "evidence": {
+        "section": "Article 11",
+        "location": "paragraph 1",
+        "quote": "through the terms ‘advertisement’ or ‘commercial collaboration’."
+      },
+      "specifics_required": [
+        "disclosure wording 'advertisement' or 'commercial collaboration'"
+      ]
+    },
+    {
+      "key_id": "rep-01-k13",
+      "field": "recommendations",
+      "statement": "Article 15 bans offering paid-for variable reward systems (such as loot boxes) to minors where products are directed at minors or use by minors is reasonably certain.",
+      "weight": 1,
+      "evidence": {
+        "section": "Article 15",
+        "location": "paragraph 3",
+        "quote": "the trader shall not offer paid-for variable reward systems to minors."
+      },
+      "specifics_required": [
+        "ban for minors",
+        "paid-for variable reward systems"
+      ]
+    },
+    {
+      "key_id": "rep-01-k14",
+      "field": "recommendations",
+      "statement": "Article 17 requires traders whose designs encourage compulsive or excessive use to give consumers effective tools to disable such features, for example automatic play.",
+      "weight": 1,
+      "evidence": {
+        "section": "Article 17",
+        "location": "paragraph 1",
+        "quote": "effective tools enabling them to disable, individually or all at once, the following features"
+      },
+      "specifics_required": [
+        "tools to disable addictive features"
+      ]
+    },
+    {
+      "key_id": "rep-01-k15",
+      "field": "recommendations",
+      "statement": "Article 20 provides that after a free trial, if no reminder was sent or the consumer did not expressly agree to paid continuation, the consumer is not bound by the contract.",
+      "weight": 1,
+      "evidence": {
+        "section": "Article 20",
+        "location": "paragraph 2",
+        "quote": "the consumer shall not be bound by the"
+      },
+      "specifics_required": [
+        "consumer not bound by paid contract",
+        "no reminder or no express agreement"
+      ]
+    },
+    {
+      "key_id": "rep-01-k16",
+      "field": "recommendations",
+      "statement": "Article 35 requires Member States to allow maximum fines of at least 4% of the trader's annual turnover in the Member States concerned for coordinated cross-border enforcement cases.",
+      "weight": 1,
+      "evidence": {
+        "section": "Article 35",
+        "location": "paragraph 3",
+        "quote": "fines being at least 4% of the trader’s annual turnover in the Member State or"
+      },
+      "specifics_required": [
+        "at least 4%",
+        "annual turnover in Member States concerned"
+      ]
+    }
+  ],
+  "limitations_stated": true,
+  "notes": "DRAFT by Claude for human review. Legislative proposal; no authored limitations section. k10 uses the Regulatory Scrutiny Board reservations as the nearest stated caveat; human may prefer 'none stated' handling. 'research_question' uses the stated objectives (3 bullet aims); 'method' is the legal approach."
+}
