@@ -23,3 +23,7 @@ Headings are marked with `#`/`##`/`###` from explicit per-paper rules in the scr
 - Protocol section 2 step 5 asks for a manual check of every paper. So far this was a structural check (heading lists, leftover number-only lines, odd characters, word counts, tail and head of each file), not a read-through. Read at least the abstract, one results section and the tables of each paper before writing keys.
 - Token counts are estimates (words x 1.33), not tokenizer counts.
 - Questions in T2 and key items in T3 must avoid the table-dependent content flagged above.
+
+## Freeze status
+
+- 2026-11-15: paper texts frozen as tag `papers-v1.0` (hashes in `data/papers.csv`). No edits to `data/papers/` without a version bump and a changelog line here. `dataset-v1.0` is reserved for the complete dataset (texts + T2/T3 keys + T4 planted logs).
