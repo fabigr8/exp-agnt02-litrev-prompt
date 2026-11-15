@@ -16,8 +16,8 @@ Pilot outputs are **not** used in the main analysis. They are only used to tune 
 | Part | Target (judge) | Papers | Conditions | Tasks | Samples | Calls |
 |------|----------------|--------|------------|-------|---------|-------|
 | Smoke test | each of the 5 targets | the-01 | C0 | T2 | 1 (3 calls per target for token/latency check) | ~15, plus 1 local call on rep-01 for the context test |
-| Pilot A | haiku (Gemini judge) | the-01, emp-01 | C0, C1, C7, C9 | T2, T3, T4 (modified copies) | 1 | 24 |
-| Pilot B | gpt (Sonnet judge) | the-01, emp-01 | C0, C1 | T3, T4 (modified copies) | 1 | 8 |
+| Pilot A | haiku (Gemini judge) | the-01, emp-01 | C0, C1, C7, C9 | T2, T3, T4 (modified copies; plus T4 control copies for C0 and C1 per the design file) | 1 | 28 (checked with `--dry-run`) |
+| Pilot B | gpt (Sonnet judge) | the-01, emp-01 | C0, C1 | T3, T4 (modified copies; plus T4 control copies for C0 and C1) | 1 | 12 |
 
 Why these choices: `the-01` and `emp-01` are the two shortest papers (cheapest), one theory and one empirical, and each has clean prose for T2/T3. C0, C1, C7, C9 cover baseline, a long structured prompt, a skim-style prompt and the generic instruction. Two judge/target pairs are needed because the main run uses two different judge models. About 40 test calls and about 30 judge calls in total.
 
