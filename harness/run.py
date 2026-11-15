@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PROMPTS = ROOT / "prompts"
 TASKS_DIR = PROMPTS / "tasks"
 PAPERS = ROOT / "data" / "papers"
-PLANTED = ROOT / "data" / "planted"          # ASSUMPTION: <paper_id>.modified.txt, see docs/T4 section 3.2
+PLANTED = ROOT / "data" / "planted"          # per docs/T4 section 3.1: <paper_id>-mod.txt
 T2_KEYS = ROOT / "data" / "answer_keys" / "T2"
 RUNS = ROOT / "runs"
 CONFIG = ROOT / "config" / "models.json"
@@ -93,7 +93,7 @@ def approx_tokens(text):
 
 def paper_text(paper_id, task, variant):
     if task == "T4" and variant == "modified":
-        return read_text(PLANTED / f"{paper_id}.modified.txt")
+        return read_text(PLANTED / f"{paper_id}-mod.txt")
     return read_text(PAPERS / f"{paper_id}.txt")
 
 
@@ -209,7 +209,7 @@ def build_jobs(args):
         for cond in conds:
             for paper in papers:
                 for variant in variants:
-                    if task == "T4" and variant == "modified" and not (PLANTED / f"{paper}.modified.txt").exists():
+                    if task == "T4" and variant == "modified" and not (PLANTED / f"{paper}-mod.txt").exists():
                         continue  # T4 runs only on the planted-error subset
                     for s in range(args.samples):
                         jobs.append({"cond": cond, "paper": paper, "task": task, "variant": variant, "sample": s})
