@@ -1,0 +1,1319 @@
+# Unequal-probability distributional balance and the Horvitz-Thompson estimator
+Blair Robertson∗1 , Chris Price1 , Marco Reale1 and Philip Davies1
+1 School of Mathematics and Statistics, University of Canterbury, New Zealand
+∗ email: blair.robertson@canterbury.ac.nz
+
+arXiv:2611.17273v1 [stat.ME] 12 Nov 2026
+
+## Abstract
+Auxiliary information can improve estimation precision under probability sampling,
+but the relationship between the study and auxiliary variables may not be known well
+enough to specify suitable balancing variables. Distributionally balanced designs address
+this by targeting agreement between sample and population auxiliary distributions. We
+extend energy-based distributional balance to prescribed unequal inclusion probabilities
+by comparing the empirical sample distribution with an inclusion-probability-weighted
+population distribution. Under a regularity condition relating the study values divided
+by their inclusion probabilities to the auxiliaries, we establish an upper bound on the
+design variance of the Horvitz–Thompson estimator in terms of the expected energy
+distance. This bound motivates an algorithm that exchanges units between randomly
+paired candidate samples without increasing their average energy distance. Combined with
+random initialization and uniform selection of a final candidate, the procedure preserves
+the prescribed first-order inclusion probabilities. We evaluate its auxiliary-space properties
+and estimation performance using generated populations and the Meuse data.
+
+Keywords: Balanced sampling; distributionally balanced sampling; energy distance; unequal
+inclusion probabilities.
+
+## 1 Introduction
+
+Probability sampling provides a foundation for population inference when complete enumeration is impractical. Forest inventories, biodiversity surveys and environmental monitoring
+programmes use samples to estimate population characteristics while quantifying uncertainty
+through the sampling design. Geographical coordinates, remote-sensing measurements and
+other auxiliary variables are often available before the study variable is measured and can
+help explain variation in its values. Incorporating this information into the sampling design
+can improve estimation precision without increasing sample size. The challenge is to identify
+sample properties that support precise estimation and develop designs that promote these
+properties while preserving prescribed inclusion probabilities.
+Balanced sampling uses auxiliary information by selecting samples for which the Horvitz–
+Thompson (HT) estimates of specified auxiliary totals approximately equal their known
+population values. The cube method (Deville and Tillé, 2004) draws balanced samples with
+equal or unequal inclusion probabilities, and Chauvet and Tillé (2006) developed a faster
+implementation. Balanced sampling is particularly effective when the study variable is well
+approximated by a linear combination of the balancing variables. The balancing variables may
+include transformations, interactions and category indicators to represent a range of response
+relationships, but they must be specified before sampling.
+Spatially balanced sampling promotes sample spread over geographical space. When nearby
+units have similar study values, samples that are well spread across the study area can yield
+more precise estimates of population characteristics than clustered samples. Generalized
+random-tessellation stratified sampling (GRTS) achieves spread through a randomized spatial
+ordering followed by systematic selection (Stevens and Olsen, 2004), whereas balanced acceptance sampling (BAS) combines a random-start Halton sequence with acceptance sampling
+
+(Robertson et al., 2013). Both provide geographical coverage within a probability sampling
+framework.
+The spreading principle also applies in auxiliary spaces, where proximity reflects similarity
+in observed characteristics. Distances may be defined using auxiliary variables or a suitably
+scaled combination of auxiliary variables and geographical coordinates. Spatially correlated
+Poisson sampling (Grafström, 2012), the local pivotal method (Grafström et al., 2012), and
+spatial spread sampling using weakly associated vectors (Jauslin and Tillé, 2020) promote
+sample spread by discouraging the joint selection of nearby units. Linear assignment sampling
+takes a different computational approach, exchanging units between candidate samples to
+improve their average spread (Robertson et al., 2025). These methods preserve prescribed
+inclusion probabilities, and their effectiveness depends on whether the chosen space captures
+relevant response variation.
+Doubly balanced sampling combines approximate balance on auxiliary totals with spatial spread in a specified space. The local cube method applies balancing updates within
+neighborhoods, promoting spatial separation while approximately satisfying the balancing
+equations (Grafström and Tillé, 2013). The variables defining neighborhoods may differ
+from the balancing variables. This allows the design to balance on auxiliaries that explain
+a systematic component of the response while promoting geographical spread to account for
+spatial dependence in the remaining variation. Alternatively, the same variables can be used
+for both balancing and spreading (Robertson et al., 2026a). Dynamic assignment sampling
+(Robertson et al., 2024) has also been extended to combine auxiliary balance and spatial
+spread in sequentially constructed samples (Robertson et al., 2026b). The extended design also
+promotes both properties in contiguous subsamples starting at the first unit in the ordering,
+making it useful for oversampling applications.
+Balancing selected auxiliary totals and spreading a sample over a specified space do not
+generally ensure that the sample auxiliary distribution closely matches its population target.
+Differences may remain in features relevant to estimation, such as nonlinear transformations or
+interactions not included among the balancing variables. This motivates targeting distributional
+agreement when the relationship between the study and auxiliary variables is not known well
+enough to specify suitable balancing functions.
+For this purpose, Grafström and Prentius (2026a) proposed an equal-probability distributionally balanced design based on optimized circular population orderings and an alternative
+construction using minimum tactical configurations (Grafström and Prentius, 2026b). These
+designs aim to minimize the expected energy distance between the empirical sample and population distributions. Energy distance is a useful criterion because it captures distributional
+differences beyond a selected set of auxiliary totals (Székely and Rizzo, 2013). Using the
+connection between energy distance and reproducing kernel Hilbert spaces (Sejdinovic et al.,
+2013), Grafström and Prentius (2026a) established an estimation-error bound for an associated
+class of study variables under equal-probability sampling. The bound motivates minimizing
+expected energy distance, but lower values of this criterion do not guarantee more precise
+estimates for every study variable.
+This paper proposes an energy-based distributionally balanced design using pairwise
+exchanges (DBD-PE) for sampling with prescribed unequal inclusion probabilities. Its main
+contributions are:
+• We define an energy-distance criterion comparing the empirical sample distribution with
+an inclusion-probability-weighted population distribution. Under a regularity condition
+on the study values divided by their inclusion probabilities, we derive an upper bound
+on the design variance of the HT estimator.
+• We develop a pairwise exchange algorithm that updates a collection of candidate samples,
+with each accepted exchange reducing their average energy distance. With the proposed
+
+random initialization and uniform selection of a final candidate, the procedure preserves
+the prescribed first-order inclusion probabilities.
+• We demonstrate the effectiveness of DBD-PE through simulation comparisons with
+existing designs under equal and unequal inclusion probabilities. We examine auxiliaryspace properties and, under unequal probabilities, HT precision, the accuracy of a simple
+local mean variance approximation, and confidence interval coverage.
+The remainder of the paper is organized as follows. Section 2 develops the energy-distance
+criterion and derives an estimation-error bound for the HT estimator. Section 3 presents the
+pairwise exchange algorithm and establishes its properties. Section 4 reports the numerical
+results, and Section 5 provides concluding remarks. Mathematical proofs appear in the
+Appendix.
+
+## 2 Distributional balance and estimation error
+
+Let U = {1, . . . , N } be a finite population of known size N , with fixed study values yi . Our
+P
+objective is to estimate the total Y = i∈U yi . A sampling design p selects a random sample
+S ⊆ U of fixed size n, where 1 < n ≤ N , with prescribed inclusion probabilities
+Pp (i ∈ S) = πi ,
+
+0 < πi ≤ 1,
+
+X
+
+πi = n.
+
+i∈U
+
+Here, Pp and Ep denote probability and expectation under the sampling design p, respectively.
+We estimate Y using the HT estimator
+X yi
+,
+Yb =
+π
+i
+i∈S
+which is design unbiased, Ep (Yb ) = Y .
+We assume that auxiliary vectors xi ∈ Rd are available for all population units. We use
+Euclidean distance in the auxiliary space, with each variable scaled to reflect its intended
+relative influence on the sampling design.
+
+### 2.1 Weighted empirical distributions
+
+Under unequal-probability sampling, units with larger inclusion probabilities tend to be
+overrepresented in the unweighted sample auxiliary distribution. We account for unequal
+selection by comparing this distribution with a population distribution weighted in proportion
+to the inclusion probabilities. This comparison links our energy-distance criterion directly to
+HT estimation through the expanded study values yi /πi .
+Let δx denote a point mass at x. The inclusion-probability-weighted population and
+empirical sample distributions are
+Fπ =
+
+1X
+πi δxi ,
+n i∈U
+
+Fs =
+
+1X
+ai (s)δxi ,
+n i∈U
+
+ai (s) = 1{i ∈ s},
+
+where s ⊆ U is a realized sample of size n and 1{·} is the indicator function. Both distributions
+have nonnegative weights summing to one. The weighted population distribution is the design
+expectation of the empirical sample distribution:
+Ep [FS ] =
+
+1X
+1X
+Ep [ai (S)]δxi =
+πi δxi = Fπ .
+n i∈U
+n i∈U
+
+When πi = n/N for every unit, Fπ reduces to the uniform population distribution, recovering
+the equal-probability comparison between the empirical sample and population distributions.
+
+### 2.2 Energy distance
+
+For a fixed sample s, the energy distance between Fs and Fπ is
+E{Fs , Fπ } = 2E∥X − Z∥2 − E∥X − X ′ ∥2 − E∥Z − Z ′ ∥2 ,
+where X, X ′ ∼ Fs and Z, Z ′ ∼ Fπ are mutually independent. The expectations are over draws
+from these distributions, with s held fixed. Both distributions have finite support, so all
+expectations are finite. Energy distance is nonnegative and equals zero if and only if Fs = Fπ
+(Székely and Rizzo, 2013).
+To express energy distance in terms of the population auxiliary values, we define
+diℓ = ∥xi − xℓ ∥2 ,
+
+1
+d¯i =
+πℓ diℓ ,
+n ℓ∈U
+X
+
+cU =
+
+1 X
+πi πℓ diℓ .
+n2 i,ℓ∈U
+
+The sample criterion is then
+E{Fs , Fπ } =
+
+2X¯
+1 X
+diℓ − cU .
+di − 2
+n i∈s
+n i,ℓ∈s
+
+(1)
+
+The first term is twice the average distance between the empirical sample and the inclusionprobability-weighted population. The subtracted within-sample term rewards sample spread,
+while cU is constant across samples. For an individual sample, minimizing the first term alone
+can favor units near the center of the weighted population distribution, whereas maximizing
+within-sample distances alone can favor extreme units.
+
+### 2.3 An estimation-error bound
+
+To relate energy distance to estimation error, we impose a regularity condition on the relationship between the expanded study values yi /πi and the auxiliary variables. Consider the
+Euclidean energy kernel
+kE (x, z) = ∥x∥2 + ∥z∥2 − ∥x − z∥2
+and let HE denote its reproducing kernel Hilbert space (RKHS). For all i ∈ U , we assume that
+yi
+= c + g(xi ),
+πi
+
+c ∈ R,
+
+g ∈ HE .
+
+(2)
+
+The intercept c allows an arbitrary level for the expanded response, since every function in
+HE vanishes at the origin. Its contribution cπi to yi is estimated exactly by the HT estimator
+under fixed-size sampling, so only the component g contributes to the estimation error.
+Assumption (2) requires units with identical auxiliary vectors to have identical expanded
+study values. The function g satisfies the reproducing property
+g(x) = ⟨g, kE (x, ·)⟩HE ,
+and its norm ∥g∥HE controls how much the expanded response can vary between nearby
+auxiliary points.
+Theorem 1. Under assumption (2), every sample s ⊆ U of size n satisfies
+|Yb (s) − Y |2 ≤ n2 ∥g∥2HE E{Fs , Fπ }.
+
+(3)
+
+Consequently, under any fixed-size sampling design p with the prescribed positive inclusion
+probabilities,
+
+
+Varp (Yb ) ≤ n2 ∥g∥2HE Ep E{FS , Fπ } ,
+(4)
+where Varp (Yb ) = Ep [(Yb − Y )2 ] by design unbiasedness.
+
+Theorem 1 extends the equal-probability bound in Proposition 1 of Grafström and Prentius
+(2026a) to prescribed unequal inclusion probabilities. Their equal-probability bound is recovered
+by setting πi = n/N , c = 0 and g = (N/n)f , where yi = f (xi ) with f ∈ HE . For a given
+population, prescribed inclusion probabilities and function g satisfying (2), minimizing expected
+energy distance minimizes the variance bound in (4), but does not necessarily minimize the
+design variance.
+The bound is most informative when ∥g∥HE is small. This depends on both the response
+relationship and the choice of inclusion probabilities, since the condition concerns yi /πi . Small
+inclusion probabilities can make the expanded study values yi /πi vary substantially between
+units, potentially requiring a larger RKHS norm and making the bound less informative.
+Choosing inclusion probabilities that reflect the scale of the study values may help, but does
+not by itself guarantee a small norm.
+
+### 2.4 The design criterion
+
+Let P(π) denote the class of sampling designs with fixed sample size n and prescribed firstorder inclusion probabilities π = (π1 , . . . , πN ). We compare these designs using their expected
+energy distance.
+Since Ep [ai (S)] = πi , the expected value of the first term in (1) is 2cU . Hence,
+
+
+
+
+X
+1
+diℓ  .
+Ep E{FS , Fπ } = cU − 2 Ep 
+n
+i,ℓ∈S
+
+
+
+
+Thus, among designs with the prescribed inclusion probabilities, minimizing expected energy
+distance is equivalent to maximizing the expected sum of within-sample distances. An optimal
+design for this criterion satisfies
+p∗ ∈ arg min Ep E{FS , Fπ } .
+
+
+
+
+(5)
+
+p∈P(π)
+
+Optimizing directly over the probabilities assigned to the N
+n possible samples is generally
+impractical. The pairwise exchange algorithm below seeks to reduce expected energy distance
+while preserving the prescribed inclusion probabilities, but is not guaranteed to find a global
+minimum.
+
+
+## 3 Pairwise exchange sampling
+
+The proposed design constructs an indexed collection of candidate samples S = (s1 , . . . , sJ ),
+where J > 1 is even and each sj ⊆ U contains n distinct units. Each accepted exchange
+reduces the average energy distance, preserves unit frequencies across candidates and keeps n
+distinct units in each candidate. One candidate index is then selected uniformly to obtain the
+final sample. Together with the initialization below, this procedure preserves the prescribed
+first-order inclusion probabilities.
+
+### 3.1 Initialization
+
+Following Robertson et al. (2025), we construct the initial candidate collection S (0) as follows.
+Randomly order the population and partition [0, n) into consecutive half-open intervals of
+lengths πi in that order. Construct J systematic samples with starts
+ρj = ρ +
+
+j−1
+,
+J
+
+j = 1, . . . , J,
+
+5
+
+ρ ∼ Unif(0, 1/J).
+
+(0)
+
+Candidate sj contains the units whose intervals contain the points ρj , ρj + 1, . . . , ρj + n − 1.
+Since πi ≤ 1, each candidate contains n distinct units. The candidates are dependent because
+they share the population ordering and random offset. Selecting a candidate index uniformly
+and independently of the initialization gives a systematic start that is uniform on [0, 1).
+Thus, uniform selection from the initial collection gives the prescribed first-order inclusion
+probabilities πi .
+
+### 3.2 Objective and exchange algorithm
+
+We use the average energy distance across candidate samples to guide the exchanges. Writing
+e(s) = E{Fs , Fπ }, this objective is
+E(S) =
+
+J
+1X
+e(sj ).
+J j=1
+
+(6)
+
+Each candidate is equally likely to be selected, so E(S) is the expected energy distance for a
+given collection. Averaging this quantity over the random initialization and exchanges gives
+the design-expected energy distance in (5).
+To update the collection, consider two candidates s and t. Let A = s \ t and B = t \ s. An
+admissible exchange swaps u ∈ A with v ∈ B, giving
+s′ = (s \ {u}) ∪ {v},
+
+t′ = (t \ {v}) ∪ {u}.
+
+Both samples retain n distinct units, and the combined number of occurrences of each unit is
+unchanged.
+The combined energy distance changes by
+∆s,t (u, v) = e(s′ ) + e(t′ ) − e(s) − e(t).
+
+(7)
+
+The terms involving d¯i in (1) cancel because the combined unit counts are unchanged. Contributions from shared units also cancel, so evaluating ∆s,t (u, v) requires only distances among
+units in A ∪ B. The resulting exchange cost is
+
+
+
+
+
+X
+2  X
+∆s,t (u, v) = 2
+(duℓ − dvℓ ) +
+(dvℓ − duℓ ) .
+
+n ℓ∈A\{u}
+ℓ∈B\{v}
+
+The corresponding change in the candidate average in (6) is ∆s,t (u, v)/J. Therefore, accepting
+an exchange with ∆s,t (u, v) < 0 reduces the candidate-average energy distance, although the
+energy distance of one candidate may increase.
+Algorithm 1 combines initialization, pairwise exchanges and final sample selection. The
+exchanges are performed in rounds. In each round, we randomly permute the candidate indices
+and pair consecutive indices. Pairs with |s \ t| = 0 (identical candidates) are skipped, as are
+pairs with |s \ t| = 1 (∆s,t (u, v) = 0). For each remaining pair, we find an admissible exchange
+minimizing ∆s,t (u, v) and accept it if the minimum is negative. At most one exchange is
+accepted per pair per round. After at most Rmax rounds, one candidate is selected uniformly
+at random.
+The following propositions establish that optimization cannot increase the candidateaverage energy distance and that the design preserves the prescribed first-order inclusion
+probabilities. Proofs are given in the Appendix.
+Proposition 1. Every accepted exchange strictly decreases E(S). Consequently,
+E(S (R) ) ≤ E(S (0) ).
+
+Algorithm 1 Pairwise exchange sampling (assumes exact arithmetic)
+1. Construct S (0) as described above. Set r = 0 and E0 = E(S (0) ). If E0 = 0, proceed to
+final selection.
+2. While r < Rmax :
+(a) Increment r. Randomly permute the candidate indices and pair consecutive indices.
+(b) For each candidate pair (s, t):
+i. If |s \ t| ≤ 1, skip this pair.
+ii. Find an admissible exchange minimizing ∆s,t (u, v), breaking ties arbitrarily.
+iii. Accept the exchange if ∆s,t (u, v) < 0.
+(c) Denote the updated collection by S (r) and calculate Er = E(S (r) ). If Er = 0, stop
+the rounds.
+3. Final selection: Set R = r. Conditional on the final collection, draw an index K
+(R)
+uniformly from {1, . . . , J} and return sample sK .
+
+Taking expectations gives
+E E(S (R) ) ≤ E E(S (0) ) .
+
+
+
+
+
+
+
+
+Thus, optimization cannot increase the design-expected energy distance relative to uniform
+selection from the initial collection. However, the procedure is not guaranteed to find a global
+minimum.
+Proposition 2. Under the stated initialization and exchange procedure, uniform selection of
+a final candidate index gives a sample of size n with first-order inclusion probabilities πi .
+The prescribed inclusion probabilities hold after averaging over the random initialization.
+Conditional on the final candidate collection, unit i is selected with probability equal to the
+proportion of candidates containing it, which may differ from πi .
+
+### 3.3 Variance estimation
+
+We adapt the equal-probability local mean variance estimator of Grafström and Prentius
+(2026a) to unequal-probability sampling. Define the expanded study values
+zi =
+
+yi
+,
+πi
+
+i ∈ s.
+
+Let Gi ⊆ s contain unit i and its k − 1 nearest sampled neighbors in auxiliary space, where
+2 ≤ k ≤ n, and define the neighborhood mean
+z̄i =
+
+1 X
+zj .
+k j∈G
+i
+
+We use the approximate variance estimator
+vbLM (Yb ) =
+
+k X
+(1 − πi )(zi − z̄i )2 .
+k − 1 i∈s
+
+(8)
+
+The factor 1 − πi is motivated by the variance πi (1 − πi ) of a unit’s inclusion indicator.
+P
+The quantity i∈s (1 − πi )zi2 is an unbiased estimator of the diagonal contribution to the HT
+variance. We apply the same weighting to the local squared deviations in (8).
+
+When πi = n/N , the variance estimator reduces to
+
+
+vbLM (Yb ) = 1 −
+
+n
+N
+
+
+
+N 2k X
+(yi − ȳi )2 ,
+n2 (k − 1) i∈s
+
+ȳi =
+
+1 X
+yj .
+k j∈G
+i
+
+This is the equal-probability local mean estimator multiplied by the finite-population correction
+1 − n/N . For k = n, it is algebraically identical to the usual variance estimator for a total
+under simple random sampling without replacement.
+The estimator uses only first-order inclusion probabilities and local contrasts. Neither
+design unbiasedness nor conservativeness is guaranteed for the proposed exchange design. We
+assess its accuracy and confidence-interval coverage numerically in the next section.
+
+## 4 Numerical evaluation
+
+We compare DBD-PE with simple random sampling without replacement (SRS), the random
+pivotal method (RPM), the local pivotal method (LPM), the local cube method (Lcube), and
+two distributionally balanced designs (DBD-C and DBD-TC). SRS, DBD-C and DBD-TC
+provide equal-probability benchmarks; RPM, LPM and Lcube also accommodate prescribed
+unequal inclusion probabilities.
+We use the R package BalancedSampling (Grafström and Prentius, 2024) for RPM, LPM
+(lpm2 version) and Lcube, and rsamplr (Prentius, 2026) for DBD-C and DBD-TC. The
+methods are implemented as follows:
+• RPM provides a high-entropy unequal-probability reference design.
+• LPM promotes spatial balance in the space defined by all auxiliary variables.
+• Lcube combines balance on auxiliary totals with spatial spread. All auxiliary variables are
+used for both balancing and spreading (Robertson et al., 2026a). Inclusion probabilities
+are included as the first balancing variable to ensure fixed sample sizes.
+• DBD-C uses an optimized circular population ordering to construct distributionally
+balanced samples.
+• DBD-TC constructs distributionally balanced samples using minimum tactical configurations.
+• DBD-PE is the proposed design, implemented using the Matlab code supplied in the
+supplementary material.
+We assess the auxiliary space properties of each design using three measures. Distributional
+fit is measured by the energy distance E{Fs , Fπ } defined in (1). Smaller values indicate closer
+agreement between the empirical sample distribution and the inclusion-probability-weighted
+population auxiliary distribution.
+Spatial balance is measured using the Voronoi approach of Stevens and Olsen (2004),
+applied in the auxiliary space. For each population unit j ∈ U , let
+
+
+
+
+Hj (s) = i ∈ s : ∥xj − xi ∥2 = min ∥xj − xℓ ∥2
+ℓ∈s
+
+be the set of its nearest sampled units. Each population unit j contributes mass πj , which is
+divided equally among its nearest sampled units in Hj (s). The total mass assigned to sampled
+unit i ∈ s is
+X πj 1{i ∈ Hj (s)}
+vi (s) =
+.
+|Hj (s)|
+j∈U
+
+The target is vi (s) = 1 for every sampled unit, corresponding to an even allocation of inclusionprobability mass. The spatial balance measure is
+SB(s) =
+
+2
+1X
+vi (s) − 1 .
+n i∈s
+
+(9)
+
+Smaller values of SB(s) indicate better spatial balance.
+The third measure assesses balance on auxiliary totals:
+c − X∥2 ,
+Bal(s) = ∥X
+
+c=
+X
+
+X xi
+i∈s
+
+πi
+
+,
+
+X=
+
+X
+
+xi .
+
+(10)
+
+i∈U
+
+Here, Bal(s) = 0 indicates exact balance on the auxiliary totals.
+
+### 4.1 Uniform populations
+
+To assess whether DBD-PE retains the auxiliary space properties of existing distributionally
+balanced designs, we repeated a simulation from Grafström and Prentius (2026a). For each
+dimension d = 2, 5, 10, 20, we generated one population of N = 1000 independent points from
+the uniform distribution on [0, 1]d . We considered equal-probability samples of size n = 50.
+For SRS, LPM and Lcube, we drew 10,000 independent samples from each population and
+calculated the mean energy distance, spatial balance (SB) and auxiliary balance (Bal).
+We implemented DBD-C and DBD-TC following Grafström and Prentius (2026a,b), using
+107 optimization iterations per run and retaining the remaining default settings. For DBD-C,
+we optimized one population ordering and evaluated all 1000 candidate samples. For DBD-TC,
+we used 50 independent runs, each producing 20 candidates. For each method, the three
+measures were averaged over all 1000 candidates.
+For DBD-PE, we used 10 independent runs, each with J = 100 candidates and Rmax = 500
+rounds. The reported measures were averaged over all 1000 final candidates.
+Table 1 reports each mean relative to its corresponding SRS mean, with values below
+one indicating improvement. DBD-PE closely matched DBD-TC across all measures and
+dimensions, indicating that it retains the auxiliary space properties of existing equal probability
+distributionally balanced designs. Both methods had lower reported means than LPM, Lcube
+and DBD-C, although their gains over SRS diminished as dimension increased, particularly for
+spatial balance. We next evaluate DBD-PE under prescribed unequal inclusion probabilities.
+
+### 4.2 Meuse population
+
+We assess performance under unequal-probability sampling using the Meuse data (Pebesma
+and Bivand, 2005). The population has N = 155 locations in the floodplain of the Meuse
+River near Stein, the Netherlands, with measurements of topsoil metal concentrations and
+environmental variables.
+We select samples of size n = 20 with inclusion probabilities proportional to copper
+concentration:
+nci
+πi = P
+,
+i ∈ U,
+j∈U cj
+where ci is the copper concentration for unit i. We compare DBD-PE with LPM, Lcube
+and RPM, which serves as a high-entropy reference design for unequal-probability sampling.
+DBD-C and DBD-TC are omitted because they require equal inclusion probabilities.
+We consider two settings, both using geographical coordinates, relative elevation and
+organic matter percentage as auxiliaries. Setting A adds lead and zinc concentrations, with
+cadmium as the response. In Setting B, lead, zinc and cadmium concentrations are separate
+responses.
+
+Table 1: Simulation results for equal-probability samples of size n = 50 from populations of
+N = 1000 points generated uniformly on [0, 1]d . Mean energy distance (E), spatial balance
+(SB) and auxiliary balance (Bal) are expressed as ratios to their corresponding SRS means.
+Method
+
+d
+
+E
+
+SB
+
+Bal
+
+d
+
+E
+
+SB
+
+Bal
+
+LPM
+Lcube
+DBD-C
+DBD-TC
+DBD-PE
+
+2
+
+0.148
+0.121
+0.095
+0.071
+0.069
+
+0.252
+0.229
+0.171
+0.114
+0.113
+
+0.204
+0.154
+0.089
+0.015
+0.015
+
+10
+
+0.597
+0.428
+0.396
+0.355
+0.351
+
+0.793
+0.761
+0.747
+0.720
+0.710
+
+0.603
+0.205
+0.187
+0.096
+0.093 LPM
+Lcube
+DBD-C
+DBD-TC
+DBD-PE
+
+5
+
+0.404
+0.311
+0.273
+0.235
+0.232
+
+0.520
+0.490
+0.450
+0.392
+0.386
+
+0.421
+0.175
+0.144
+0.051
+0.049
+
+20
+
+0.728
+0.495
+0.483
+0.441
+0.438
+
+0.887
+0.889
+0.914
+0.883
+0.876
+
+0.730
+0.255
+0.231
+0.142
+0.139
+
+For spreading, we center and scale the auxiliaries using their population means and standard
+deviations. The same standardized variables are used to calculate the three auxiliary-space
+measures for all methods. Lcube uses the original, unstandardized variables for its balancing
+constraints.
+For each setting, we drew 10,000 independent samples using each of RPM, LPM and
+Lcube. For DBD-PE, we evaluated all 10,000 final candidates from 100 independent runs,
+each with J = 100 candidates and at most Rmax = 500 rounds. Candidates within a run are
+dependent. However, because final selection is uniform, averaging over all candidates gives
+unbiased estimates of the corresponding design expectations.
+Table 2 shows that DBD-PE had the lowest reported mean energy distance, spatial balance
+and auxiliary balance in both settings. Its mean energy distance was approximately 40–45%
+lower than that of LPM, and its mean auxiliary balance was approximately half that of Lcube.
+For each response and design, let Yb (1) , . . . , Yb (T ) denote the T = 10,000 HT estimates of
+the population total Y . We estimate the design variance using
+Vemp =
+
+T
+2
+1X
+Yb (t) − Y .
+T t=1
+
+(11)
+
+Since the HT estimator is design unbiased, Vemp is unbiased for its design variance.
+Table 3 reports empirical relative bias and relative root mean squared error (RRMSE),
+both expressed as percentages:
+T
+
+
+100 X b (t)
+Y −Y ,
+RBias(Yb ) =
+
+T |Y | t=1
+
+(12)
+
+100 q
+RRMSE(Yb ) =
+Vemp .
+|Y |
+Empirical relative biases were close to zero for all methods. DBD-PE had the lowest reported
+RRMSE in all four comparisons, approximately 10–17% below the lower of the LPM and
+Lcube RRMSEs in each case. In Setting B, these gains held for all three responses using the
+same auxiliary information. These results illustrate the potential of DBD-PE for precise HT
+estimation under prescribed unequal inclusion probabilities.
+
+Table 2: Mean energy distance (E), spatial balance (SB) and auxiliary balance (Bal) for
+the Meuse population under unequal inclusion probabilities. Smaller values indicate better
+performance.
+Setting A
+
+Setting B
+
+Method
+
+E
+
+SB
+
+Bal
+
+E
+
+SB
+
+Bal
+
+RPM
+LPM
+Lcube
+DBD-PE
+
+0.143
+0.053
+0.057
+0.032
+
+0.366
+0.168
+0.214
+0.151
+
+75.26
+35.80
+32.12
+15.31
+
+0.113
+0.040
+0.042
+0.022
+
+0.396
+0.205
+0.237
+0.176
+
+64.12
+30.71
+28.03
+14.31
+
+Table 3: Empirical relative bias and relative root mean squared error (RRMSE) of the HT
+estimator for the Meuse population. All entries are percentages. Monte Carlo standard errors
+for the DBD-PE RRMSEs, calculated using the 100 independent runs, ranged from 0.028 to
+0.036 percentage points.
+Setting A
+
+Setting B
+
+Cadmium
+
+Lead
+
+Zinc
+
+Cadmium
+
+Method
+
+Bias
+
+RRMSE
+
+Bias
+
+RRMSE
+
+Bias
+
+RRMSE
+
+Bias
+
+RRMSE
+
+RPM
+LPM
+Lcube
+DBD-PE
+
+0.07
+-0.02
+0.01
+-0.01
+
+10.11
+6.27
+6.03
+5.41
+
+0.02
+0.00
+0.04
+0.01
+
+7.37
+5.99
+5.86
+4.96
+
+-0.01
+0.03
+0.04
+-0.01
+
+6.37
+4.90
+4.96
+4.15
+
+-0.07
+0.08
+0.03
+0.01
+
+10.12
+6.73
+6.71
+### 4.3 Variance estimation
+
+We evaluate variance estimation for the cadmium total in Settings A and B and the lead and
+zinc totals in Setting B, using the same samples as in the preceding analysis. For RPM, we
+use the Hájek–Rosén first-order HT variance approximation (Tillé, 2020, Chapter 5).
+The remaining variance estimators use neighborhoods containing the sampled unit and its
+nearest sampled neighbors, determined using Euclidean distance in the standardized auxiliary
+space. For LPM, we use the spatially balanced variance estimator of Grafström and Schelin
+(2014), and for DBD-PE we use (8) with k = 2. Both use two units per neighborhood.
+For Lcube, we use the doubly balanced variance estimator of Grafström and Tillé (2013),
+with regression residuals based on the original, unstandardized balancing variables. Each
+neighborhood contains P + 1 units, where P is the number of balancing variables, including
+the inclusion-probability variable.
+For each sample t, we construct the nominal 95% confidence interval
+Yb (t) ± 1.96
+
+q
+
+Vb (t) ,
+
+where Vb (t) is its variance estimate. All variance estimates yielded valid intervals.
+We assess variance calibration using Vb /Vemp , where Vb is the mean estimated variance and
+Vemp is defined in (11). Coverage is the percentage of intervals containing Y . Mean interval
+width, in the original units, is
+T q
+3.92 X
+Vb (t) .
+T t=1
+Tables 4 and 5 show that the DBD-PE variance approximation was conservative on average
+
+in these examples, with coverage of 96.1–96.3% for cadmium. It was more conservative for
+lead and zinc in Setting B, with coverage of 97.3% and 96.9%, respectively.
+DBD-PE gave shorter mean intervals than RPM and LPM in all four comparisons, consistent
+with the precision gains in Table 3. LPM had coverage closer to 95% in three of the four
+comparisons.
+For cadmium in Setting A, Lcube gave shorter mean intervals than DBD-PE, but its mean
+variance estimate was 17% below Vemp and coverage was 91.2%. For cadmium in Setting
+B, Lcube had coverage closer to 95% than DBD-PE (95.7% versus 96.1%), but wider mean
+intervals.
+RPM’s mean variance estimates closely matched Vemp , but coverage was below nominal at
+93.4–93.7%. Thus, agreement in average variance does not ensure nominal coverage.
+In these examples, the local mean approximation provided relatively narrow confidence intervals for DBD-PE with above-nominal coverage. This supports its practical use, although the
+variation in conservativeness across responses indicates room to improve variance calibration.
+Table 4: Performance of variance estimators for the cadmium total in Meuse Settings A and B.
+Intervals have nominal 95% coverage. Mean widths are in the original units.
+Setting A
+
+Setting B
+
+Method
+
+Vb /Vemp
+
+Coverage (%)
+
+Mean width
+
+Vb /Vemp
+
+Coverage (%)
+
+Mean width
+
+RPM
+LPM
+Lcube
+DBD-PE
+
+1.01
+1.10
+0.83
+1.23
+
+93.7
+94.3
+91.2
+96.3
+
+197
+125
+107
+115
+
+1.00
+1.04
+1.14
+1.25
+
+93.7
+93.6
+95.7
+96.1
+
+196
+131
+137
+120
+
+Table 5: Performance of variance estimators for the lead and zinc totals in Meuse Setting B.
+Intervals have nominal 95% coverage. Mean widths are in the original units.
+Lead
+
+Zinc
+
+Method
+
+Vb /Vemp
+
+Coverage (%)
+
+Mean width
+
+Vb /Vemp
+
+Coverage (%)
+
+Mean width
+
+RPM
+LPM
+Lcube
+DBD-PE
+
+0.99
+1.31
+1.65
+1.67
+
+93.4
+95.5
+97.9
+97.3
+
+6789
+6269
+6938
+5870
+
+0.99
+1.25
+1.43
+1.54
+
+93.4
+95.5
+97.3
+96.9
+
+17869
+15278
+16637
+14399
+
+## 5 Conclusion
+
+We have extended energy-based distributionally balanced sampling to prescribed unequal
+inclusion probabilities. The criterion compares the empirical sample distribution with an
+inclusion-probability-weighted population distribution. Under a regularity condition on the
+expanded study values, we establish an upper bound on the design variance of the HT estimator
+in terms of expected energy distance. The proposed pairwise exchange algorithm updates a
+collection of candidate samples, with each accepted exchange reducing their average energy
+distance. Together with the proposed initialization and uniform final selection, the algorithm
+preserves the prescribed first-order inclusion probabilities.
+Under equal inclusion probabilities, DBD-PE retained the favorable auxiliary space properties of existing distributionally balanced designs, closely matching DBD-TC on the uniform
+
+populations. For the Meuse population under unequal inclusion probabilities, DBD-PE had
+lower reported mean energy distance, spatial balance and auxiliary balance than RPM, LPM
+and Lcube. These improvements were accompanied by lower RRMSEs for all responses
+considered, with the same auxiliary information used for all three responses in Setting B.
+The variance bound provides a theoretical rationale for the energy-distance criterion, and the
+Meuse results offer promising initial evidence of DBD-PE’s practical performance. Extending
+the unequal-probability evaluation beyond the single population examined here will help assess
+how broadly the observed gains apply.
+The local mean variance approximation was conservative on average, with empirical
+confidence interval coverage above the nominal level. DBD-PE produced shorter mean
+intervals than RPM and LPM in all four comparisons. These results support the practical use
+of the proposed design. Further work could develop a simple variance estimator that better
+accounts for how units are selected together.
+
+A
+
+## Appendix
+
+### Proof of Theorem 1
+Proof. Fix a sample s of size n and write bi = {ai (s) − πi }/n. Since i∈U ai (s) = i∈U πi = n,
+P
+we have i∈U bi = 0. Thus, the intercept in (2) cancels. Using assumption (2) and the
+reproducing property,
+P
+
+P
+
+X yi
+Yb (s) − Y
+bi
+=
+n
+πi
+i∈U
+
+=
+
+X
+
+bi g(xi )
+
+i∈U
+
++
+
+*
+
+g,
+
+=
+
+X
+
+bi kE (xi , ·)
+
+i∈U
+
+.
+HE
+
+The squared norm of the second argument is
+2
+
+X
+
+bi kE (xi , ·)
+
+i∈U
+
+=
+
+X
+
+bi bℓ kE (xi , xℓ )
+
+i,ℓ∈U
+
+HE
+
+=−
+
+X
+
+bi bℓ diℓ ,
+
+i,ℓ∈U
+
+because the terms involving ∥xi ∥2 and ∥xℓ ∥2 vanish when
+{ai (s) − πi }/n gives
+−
+
+X
+
+bi bℓ diℓ = −
+
+i,ℓ∈U
+
++
+=
+
+P
+
+i∈U bi = 0.
+
+Substituting bi =
+
+1 X
+ai (s)aℓ (s)diℓ
+n2 i,ℓ∈U
+1 X
+1 X
+{ai (s)πℓ + πi aℓ (s)}diℓ − 2
+πi πℓ diℓ
+2
+n i,ℓ∈U
+n i,ℓ∈U
+
+2X
+1 X
+ai (s)d¯i − 2
+ai (s)aℓ (s)diℓ − cU
+n i∈U
+n i,ℓ∈U
+
+= E{Fs , Fπ }.
+The second equality uses diℓ = dℓi and the definitions of d¯i and cU . Hence, the Cauchy–Schwarz
+inequality yields
+2
+Yb (s) − Y
+≤ ∥g∥2HE E{Fs , Fπ }.
+n
+
+Multiplying by n2 establishes (3). Taking expectation under the sampling design and using
+the design unbiasedness of Yb gives (4).
+### Proof of Proposition 1
+Proof. Let S ′ be obtained from S by an accepted exchange between candidates s and t. Only
+these two candidates change, so
+∆s,t (u, v)
+< 0.
+J
+
+E(S ′ ) − E(S) =
+
+If no exchange is accepted, the collection remains unchanged. Consequently, the candidateaverage energy distance cannot increase during any round. Applying this argument up to the
+stopping round R gives
+E(S (R) ) ≤ E(S (0) ).
+This inequality holds for every realization of the algorithm, whether it terminates at zero
+energy or after Rmax rounds.
+### Proof of Proposition 2
+Proof. In this proof, E denotes expectation over the random initialization and exchange
+procedure.
+For each unit i ∈ U , let
+νi (S) =
+
+J
+X
+
+1{i ∈ sj }
+
+j=1
+
+be its number of occurrences across the candidate samples.
+First consider the initial collection. Conditional on the population ordering, select an index
+K uniformly from {1, . . . , J}, independently of the random offset ρ. Since ρ ∼ Unif(0, 1/J),
+the selected start
+K −1
+ρK = ρ +
+J
+is uniform on [0, 1).
+Unit i corresponds to a half-open interval of length 0 < πi ≤ 1. The systematic points are
+spaced one unit apart, so at most one can fall in this interval. For a uniform start on [0, 1), the
+probability that one does is its length, πi . Thus, uniform selection from the initial collection
+gives
+"
+#
+νi (S (0) )
+E
+= πi .
+J
+Every admissible exchange moves each exchanged unit from one candidate to the other. It
+therefore preserves νi (S) for every unit and leaves n distinct units in each candidate. Hence,
+νi (S (R) ) = νi (S (0) ),
+regardless of the accepted exchanges or the stopping round.
+Conditional on the final collection, uniform candidate selection includes unit i with probability νi (S (R) )/J. Taking expectations,
+"
+
+#
+
+"
+
+#
+
+νi (S (R) )
+νi (S (0) )
+Pp (i ∈ S) = E
+=E
+= πi .
+J
+J
+Since every candidate contains n distinct units, the selected sample has size n.
+
+## References
+Chauvet, G. and Tillé, Y. (2006). A fast algorithm for balanced sampling. Computational
+Statistics, 21, 53–62.
+Deville, J.-C. and Tillé, Y. (2004). Efficient balanced sampling: The cube method. Biometrika,
+91(4), 893–912.
+Grafström, A. (2012). Spatially correlated Poisson sampling. Journal of Statistical Planning
+and Inference, 142(1), 139–147.
+Grafström, A., Lundström, N. L. P., and Schelin, L. (2012). Spatially balanced sampling
+through the pivotal method. Biometrics, 68(2), 514–520.
+Grafström, A. and Prentius, W. (2024). BalancedSampling: Balanced and Spatially Balanced
+Sampling. R package version 2.1.1.
+Grafström, A. and Prentius, W. (2026a). Distributionally balanced sampling designs. Biometrics, 82(3), ujag124.
+Grafström, A. and Prentius, W. (2026b). Distributionally balanced sampling designs via
+minimum tactical configurations. arXiv preprint, arXiv:2603.24439.
+Grafström, A. and Schelin, L. (2014). How to select representative samples. Scandinavian
+Journal of Statistics, 41(2), 277–290.
+Grafström, A. and Tillé, Y. (2013). Doubly balanced spatial sampling with spreading and
+restitution of auxiliary totals. Environmetrics, 24(2), 120–131.
+Jauslin, R. and Tillé, Y. (2020). Spatial spread sampling using weakly associated vectors.
+Journal of Agricultural, Biological and Environmental Statistics, 25, 431–451.
+Pebesma, E. J. and Bivand, R. S. (2005). Classes and methods for spatial data in R. R News,
+5(2), 9–13.
+Prentius, W. and Authors of the dependent Rust crates (2026). rsamplr: Sampling Algorithms
+and Spatially Balanced Sampling. R package version 0.2.0.
+Robertson, B. L., Brown, J. A., McDonald, T., and Jaksons, P. (2013). BAS: Balanced
+acceptance sampling of natural resources. Biometrics, 69(3), 776–784.
+Robertson, B., Price, C., and Reale, M. (2024). Well-spread samples with dynamic sample
+sizes. Biometrics, 80(2), ujae026.
+Robertson, B. L., Price, C. J., and Reale, M. (2025). Linear assignment sampling: Spatially
+balanced sampling with auxiliary variables. Environmetrics, 36(7), e70042.
+Robertson, B. L., Price, C. J. and Reale, M. (2026a), Double dipping with balanced sampling,
+Statistics and Probability Letters, 228, 110562.
+Robertson, B., Price, C., Reale, M., and Davies, P. (2026b). Doubly balanced samples with
+dynamic sample sizes. Biometrics, 82(1), ujag011.
+Sejdinovic, D., Sriperumbudur, B., Gretton, A., and Fukumizu, K. (2013). Equivalence of
+distance-based and RKHS-based statistics in hypothesis testing. The Annals of Statistics,
+41(5), 2263–2291.
+
+Stevens, D. L., Jr. and Olsen, A. R. (2004). Spatially balanced sampling of natural resources.
+Journal of the American Statistical Association, 99(465), 262–278.
+Székely, G. J. and Rizzo, M. L. (2013). Energy statistics: A class of statistics based on distances.
+Journal of Statistical Planning and Inference, 143(8), 1249–1272.
+Tillé, Y. (2020). Sampling and Estimation from Finite Populations. John Wiley & Sons.

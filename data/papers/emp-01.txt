@@ -1,0 +1,836 @@
+# Serotonergic anxiety is a stress intensity-dependent state mediated by dopaminergic signaling
+
+Zoltan K Varga#, Jorun Van Mieghem, Lucia Jimenez-Fernandez, Adam Ujhelyi, Florence
+Kermen#
+
+Affiliations:
+
+Department of Neuroscience, Faculty of Health and Medical Sciences, University of
+Copenhagen, Copenhagen, Denmark
+
+#
+
+## ABSTRACT
+
+Despite the central role attributed to serotonin in anxiety, its involvement and
+therapeutic efficacy are inconsistent, raising the possibility that serotonergic recruitment
+depends on the stress history from which anxiety emerges. Using larval zebrafish, we combined
+graded glucocorticoid exposure with chemogenetic DRN manipulation, whole-brain activity
+mapping, and pharmacology to test whether stress intensity determines serotonergic
+involvement in anxiety.
+
+Increasing stress intensity did not simply increase anxiety severity but generated
+distinct anxiety phenotypes. Lower glucocorticoid exposure produced context-general anxiety
+that required the serotonergic DRN, whereas higher exposure produced context-dependent,
+DRN-independent anxiety. Whole-brain mapping identified a posterior
+tubercular/hypothalamic dopaminergic region associated with DRN-dependent anxiolysis,
+while D1, but not D2 receptor antagonism abolished the anxiolytic effect of DRN ablation.
+
+Together, our findings identify stress intensity as a determinant of serotonergic
+recruitment during anxiety, reveal a downstream contribution of D1-dependent dopaminergic
+signaling, and provide a framework for understanding the mechanistic heterogeneity of anxiety
+and its variable response to serotonergic treatments.
+
+## INTRODUCTION
+
+Anxiety disorders are one of the fastest-growing global health challenges1 and
+account for nearly half of all mental disorders2,3. Despite their high prevalence, the
+neurobiological mechanisms underlying anxiety remain incompletely understood, and
+treatment responses are highly variable4.
+
+In addition to genetic factors, prior stress experiences are major determinants of
+anxiety and its treatment response. Increasing evidence suggests that stress history can modify
+serotonergic involvement in anxiety. For example, previous social instability or social isolation
+in rats, mice or zebrafish can enhance the anxiolytic efficacy of buspirone and SSRIs19–23, while
+previous neutral experience can decrease it. Conversely, chronic unpredictable stress (CUS)
+
+Co-corresponding authors: zoltan.varga@sund.ku.dk & florence.kermen@sund.ku.dk
+
+Both the mechanistic understanding and pharmacological treatment of anxiety
+have largely centered on serotonergic signaling5,6. Although extensive pharmacological and
+genetic evidence supports a role for serotonin in anxiety regulation7,8, numerous studies report
+weak, absent, or even paradoxical serotonergic effects9–14, and serotonergic anti-anxiety
+treatments often show variable efficacy15,16. One proposed explanation is that only specific
+components of the serotonergic system contribute to anxiety9,10,17,18. While this may partly
+account for the observed inconsistencies, it does not address a more fundamental question: does
+serotonergic signaling contribute to all forms of anxiety, or only to specific anxiety states?
+
+induces an anxiety-like state in zebrafish that is independent of the dorsal raphe nucleus
+(DRN)11, the principal source of serotonin in vertebrates. Together, these findings suggest that
+prior stress experiences might influence whether serotonergic mechanisms are involved in
+anxiety. The modality (social vs non-social)17,24 and duration10 of stress have both been
+proposed as key determinants of serotonergic involvement. However, serotonergic signaling
+also contributes to anxiety following non-social stress, such as restraint, or modulates anxiety
+under non-social, novelty challenges22, suggesting a more general mechanism. We therefore
+hypothesized that stress intensity determines the recruitment of serotonergic mechanisms
+during anxiety. Although such a framework could explain substantial variability in both anxiety
+pathophysiology and treatment responses, it has not been systematically tested experimentally.
+
+Larval zebrafish (Danio rerio) is a powerful vertebrate model for testing this
+hypothesis. They exhibit conserved stress responses25, serotonergic circuitry26,27, and
+sensitivity to clinically relevant anxiolytic drugs28–30 while enabling high-throughput
+behavioral phenotyping28 combined with whole-brain mapping of neural activity31,32. These
+features allow systematic comparison of the neural mechanisms underlying anxiety states
+induced by different stress experiences.
+
+Here, we investigated whether stress intensity determines the recruitment of
+serotonergic mechanisms during anxiety. Using graded glucocorticoid exposure, chemogenetic
+manipulation of the dorsal raphe nucleus (DRN), and whole-brain activity mapping in larval
+zebrafish, we identified a stress intensity-dependent serotonergic anxiety state and investigated
+downstream underlying mechanisms. We found that exposure to lower and higher
+hydrocortisone concentrations generated distinct anxiety-like phenotypes, with only the former
+depending on the DRN, as demonstrated by phenotypic rescue via DRN ablation. Rescue of
+this DRN-dependent anxiety state was associated with increased activity of
+hypothalamic/posterior tubercular dopaminergic neurons and required dopamine D1 receptor
+signaling. Together, our findings indicate that the involvement of serotonergic signaling in
+anxiety depends on the intensity of previous stress experience and identify a downstream
+dopaminergic pathway underlying this form of anxiety. These results provide a potential
+mechanistic framework for understanding variability in serotonergic treatment responses.
+
+## RESULTS
+
+### Experiment 1: Developmental exposure to the glucocorticoid hydrocortisone induces
+concentration-dependent anxiety
+
+To establish a high-throughput model of stress-induced anxiety, we investigated
+the effects of hydrocortisone (HC) exposure at different concentrations and durations using the
+swimming plus-maze (SPM) test. Subjects were exposed to 0 (control), 0.5 (lower intensity
+stress), or 1 μM (higher intensity stress) HC in a water bath twice daily for 20 min between 6
+and 12 dpf (Figure 1A–B). Behavioral assessments were performed on test-naive animals
+before treatment onset (day 1) and after 1, 4, and 7 days of exposure (days 2, 5, and 8,
+respectively).
+
+The anxiety index – derived from time spent in, frequency of entries into, and
+latency to enter the shallow arms – was significantly increased in the lower-HC group on day
+2 and returned to baseline thereafter (Figure 1C–D, Supplementary Figure 1D, Table 1).
+Individual SPM measures are shown in Supplementary Figure 1 and Supplementary table 1.
+Anxiety remained stable across sampling days in control animals (Supplementary Figure 1D).
+In contrast, locomotor activity was transiently reduced in control animals on day 2 relative to
+baseline and recovered at later time points (Supplementary Figure 1E). Both HC treatments
+
+further suppressed locomotion on day 2, with the effect gradually diminishing over subsequent
+assessments.
+
+As behavioral changes were most pronounced on day 2, we summarized the
+phenotype at this time point using a radial plot (Figure 1D). Lower-HC exposure induced both
+anxiety-like behavior and hypolocomotion, whereas higher-HC exposure primarily impaired
+locomotion without a comparable increase in anxiety-like behavior. The anxiety-like, but not
+locomotor, effects of lower-HC exposure were replicated in an independent cohort
+(Supplementary Figure 1E–J). Together, these findings indicate that HC exposure produces its
+strongest behavioral effects after a single day of treatment and that stress intensity differentially
+shapes anxiety-like behavior and locomotion.
+
+Experiment 2.1: Lower-, but not higher-HC-induced anxiety is mediated by the
+serotonergic DRN
+
+In Experiment 2, we investigated the role of the serotonergic dorsal raphe nucleus
+(DRN) in the anxiety-like phenotypes induced by different stress intensities. To this end, we
+repeated the day 1 HC treatment regimen from Experiment 1 (0, 0.5, and 1 μM), followed by
+chemogenetic ablation of the DRN overnight and behavioral testing on the subsequent day. To
+further characterize the behavioral effects of HC treatment, fish were assessed in both the
+standard SPM and a more aversive version of the test featuring increased illumination (Figure
+2A).
+
+Increasing test illumination elevated anxiety-like behavior and reduced
+locomotion across all treatment groups, independent of DRN ablation, supporting that this test
+condition represents a different level of aversivity (Figure 2B, Supplementary Figure 2D, Table
+2). Consistent with our previous findings, lower-HC exposure increased anxiety-like behavior
+in a standard SPM test, and furthermore, had a similar effect in the aversive SPM. In contrast,
+an anxiogenic effect of the higher-HC exposure only emerged under the more aversive testing
+conditions, indicating a context-dependent phenotype (Figure 2B, Supplementary Figure 2E).
+
+Notably, these two anxiety phenotypes differed in their dependence on the DRN.
+Ablation of the DRN rescued the anxiety-like phenotype induced by lower HC in both testing
+conditions but had no effect on the anxiety induced by higher HC exposure (Figure 2B,
+Supplementary Figure 2F). Thus, lower-intensity stress produced a DRN-dependent, contextgeneral anxiety state, whereas higher-intensity stress induced a DRN-independent anxiety state
+that became apparent only under highly aversive conditions (Figure 2C, 2D). DRN-dependence
+of lower-HC-induced anxiety was also confirmed in an independent cohort of animals
+(Supplementary Figure 2I-2M). Individual SPM measures are shown in Supplementary Figure
+2 and Supplementary table 2.
+
+Together, these findings indicate that the contribution of the DRN to anxiety
+depends on stress intensity and reveal at least two mechanistically distinct forms of stressinduced anxiety.
+
+Experiment 2.2: DRN-ablation-induced anxiolysis correlates with the activity of
+dopaminergic and oxytocinergic regions
+
+To identify brain regions potentially involved in mediating the 5HT DRNdependent anxiety in low HC treated groups, we compared phosphorylated ERK levels
+(pERK/tERK ratio) as a proxy for neuronal activity in the CNS following SPM testing in the
+same behaviorally characterized subjects as in Figure 2.
+
+We first quantified neuronal activity across the 293 regions of the Z-Brain atlas31.
+Both HC treatments and DRN ablation produced widespread reductions in neuronal activity
+following SPM testing, as illustrated by representative activity maps (Figure 3A), maps of
+voxel-wise significant differences following DRN ablation (Figure 3B), and Linear Mixed
+Model (LMM) analysis of regional pERK activity (Figure 3C, Table 3). LMM analysis further
+revealed that DRN ablation significantly reduced activity in 56%, 14%, and 6% of CNS regions
+in the control, lower-HC, and higher-HC groups, respectively (Figure 3D). Most remaining
+regions were unaffected, whereas only 3% showed increased activity selectively in the lowerHC group.
+
+To identify regions that are potentially involved in the DRN-dependent anxiety
+induced by low HC treatment, we used an analysis pipeline combining a Random Forest
+analysis to determine regions predictive of DRN-ablation in the low HC treatment group, with
+an activity profile analysis to select regions that tracked the anxiety-like behavior profile across
+treatment groups (Figure 3E).
+
+RF classification identified brain regions that predicted DRN ablation either
+across all HC treatment groups or selectively within a single HC condition (Figure 3F).
+Inflection-point analysis identified 30 lower-HC-selective and 26 higher-HC-selective
+predictor regions (Supp Fig 3 A-B).
+
+Because RF identifies DRN-ablation dependent regions regardless of their
+behavioral relevance, we complemented this analysis with activity profile analysis to identify
+regional activity changes that specifically tracked the anxiolytic effect of DRN ablation across
+HC treatment groups. Based on region-specific change in activity in responses to DRN ablation
+across HC treatment groups, we identified nine distinct activity profiles (Figure 3G), two of
+which were positively, or negatively, associated with the change in anxiety-like behavior
+profiles across treatment groups. These two activity profiles were displayed by 10 anxietyaligned CNS regions, which harbored selective changes in pERK levels selectively in low HC
+treatment (Fig 3 G,H). Among the 10 regions whose activity profiles mirrored the anxiolytic
+effect of DRN ablation, two were also among the strongest predictors of DRN ablation
+selectively in the lower-HC condition (Fig 3H): the dopaminergic cluster 4/5, which is located
+in the posterior tuberculum and hypothalamus, and the neighboring oxytocinergic Oxtl cluster
+4, which is located in the hypothalamus (Fig 3 I). Comparison of mean pERK levels in these
+brain regions confirms the selective effect of DRN ablation on activity only in low HC group
+(Fig 3 J-K).
+
+### Experiment 3: DRN-ablation-induced anxiolysis requires D1 receptor signaling and can
+be mimicked by dopamine reuptake inhibition
+
+Given the anxiety-associated activity profile of dopaminergic cluster 4/5, we next
+investigated whether dopaminergic signaling mediates the anxiolytic effect of DRN ablation.
+Specifically, we asked (1) whether DRN-ablation-induced anxiolysis requires dopamine
+signaling and (2) which dopamine receptor subtype(s) mediate this effect. Fish were exposed
+to low-HC or vehicle treatment, underwent ablation or sham treatment overnight, and received
+systemic administration of either the D1 receptor antagonist SCH23390, or the D2 receptor
+antagonist haloperidol, the day after, prior to SPM testing (Figure 4A).
+
+As observed previously, we confirmed that DRN ablation reduced the anxietylike behavior induced by low-HC treatment. This anxiolytic effect of DRN ablation was
+abolished by D1, but not D2, receptor blockade (Figure 4B, Table 4). Interestingly, neither
+receptor antagonist influenced anxiety in non-ablated, DRN intact conditions. D1 receptor
+blockade reduced swimming speed in both ablated and non-ablated fish, with a smaller effect
+
+in the ablated group (Supplementary Figure 4D, Supplementary table 4). Together, these
+findings demonstrate that D1 receptor signaling is required, potentially as a critical downstream
+mediator, for the anxiolytic effect of DRN ablation.
+
+## DISCUSSION
+
+Anxiety disorders show marked variability in both pathophysiology and
+treatment response, yet the mechanisms underlying this heterogeneity remain poorly
+understood. Here, we demonstrate that stress intensity determines whether anxiety recruits
+serotonergic mechanisms. Specifically, lower HC exposure produced a DRN-dependent
+anxiety state, whereas higher HC exposure generated a mechanistically distinct DRNindependent anxiety state. We further identify D1 receptor-dependent dopaminergic signaling
+as a downstream mediator of the serotonergic anxiety state.
+
+### Stress intensity determines the form of anxiety
+
+Previous studies have shown that the behavioral consequences of stress depend
+on the controllability, modality17,24, duration24, and temporal pattern (i.e. interrupted vs
+continuous presentation)33 of the stressor. Our findings extend this concept by identifying
+stressor intensity as an additional determinant of anxiety expression. Notably, increasing the
+concentration of hydrocortisone exposure did not simply enhance anxiety but shifted its
+expression from a context-general to a context-dependent phenotype, suggesting that stronger
+stress alters the threshold at which anxiety is behaviorally expressed.
+
+Our observation that anxiety was induced by an intermediate, but not higher,
+glucocorticoid concentration in the standard SPM is consistent with extensive evidence for
+non-linear effects of stress and glucocorticoids on behavior. Stress magnitude and
+glucocorticoid levels frequently show inverted-U-shaped relationships with performance
+across behavioral domains. Ryu and colleagues systematically manipulated stress intensity and
+found that moderate, but not higher, stress enhanced innate responses including optomotor
+behavior, rheotaxis, and heat avoidance. These non-linear changes in behavioral
+responsiveness were inversely mirrored by subjects’ cortisol levels34. One explanation for such
+non-linearity is that different stress intensities recruit distinct glucocorticoid-dependent
+processes. Different stressors can produce qualitatively distinct defensive phenotypes in
+zebrafish, ranging from reduced exploration to freezing and erratic swimming35. In line with
+this, lower glucocorticoid levels preferentially engage mineralocorticoid receptor-dependent
+processes associated with anxiety, whereas higher levels increasingly recruit glucocorticoid
+receptor-dependent mechanisms involved in contextual processing and memory36. Differential
+recruitment of these pathways may therefore contribute to the distinct anxiety phenotypes
+observed following lower versus higher HC exposure.
+
+Alternatively, different stress intensities may recalibrate the allostatic set-point of
+stress reactivity, shifting the threshold for behavioral expression such that anxiety emerges in
+one environmental context but not another, rather than simply producing quantitatively
+different levels of anxiety. Cheng and colleagues demonstrated that combinations of osmotic
+stress intensity and test-aversiveness recruit distinct anxiety-related behavioral domains in
+larval zebrafish, with stronger stress reducing the correlation between these domains37. In our
+previous work, we similarly found that social isolation altered behavioral responsiveness in a
+testing-environment-dependent manner, producing different effects under baseline and novel
+conditions. Prior stress has also been shown to reprogram subsequent stress responsiveness at
+the level of cortisol dynamics38. Together, these findings raise the possibility that lower HC
+more directly promotes anxiety expression, whereas higher HC recalibrates the conditions
+
+under which anxiety is subsequently expressed, resulting in the context-dependent phenotype
+observed here.
+
+Stress intensity determines the involvement of the serotonergic DRN in anxiety
+
+Here, we show that of the two stress-intensity-dependent anxiety phenotypes,
+only lower-HC-induced anxiety involved the serotonergic DRN. Although previous studies
+have not directly examined whether stress intensity determines serotonergic involvement in
+anxiety, other properties of prior stress appear to do so. We previously showed that both social
+isolation and chronic unpredictable stress (CUS) perturb the serotonergic system while
+increasing anxiety. However, whereas isolation-induced serotonergic changes and anxiety were
+rescued by the serotonergic anxiolytic buspirone, CUS-induced anxiety persisted following
+ablation of serotonergic DRN neurons11,21. Differences in serotonergic involvement between
+social and non-social stressors have also been reported across species17,24, while stressor
+duration has been identified as another important determinant10. Our findings extend this
+framework by identifying stressor intensity as an additional factor determining serotonergic
+involvement in anxiety regulation.
+
+A potentially overlapping explanation is that serotonergic signaling preferentially
+contributes to context-general rather than context-specific defensive behavior. Hui-quan Li et
+al. demonstrated that generalized – but not context-specific – fear induced by either intense
+electric shock or glucocorticoid treatment was associated with a neurotransmitter switch from
+glutamate to GABA in dorsal raphe serotonergic neurons and could be prevented by early SSRI
+administration39. Although generalized fear is distinct from anxiety, the two represent related
+defensive states and may share mechanisms regulating the context dependence of their
+expression40. Consistent with a broader role in generalized anxiety, serotonergic agents
+originally developed for major depression, including SSRIs and the 5-HT1A receptor partial
+agonist buspirone, have become established treatments for generalized anxiety disorder.
+
+Together with our previous work11,21, our findings suggest that serotonergic
+involvement is not an intrinsic feature of anxiety itself but depends on the stress history from
+which anxiety emerges. In our model, the context-general anxiety state induced by lower HC
+required the DRN for its expression, whereas the context-dependent anxiety induced by higher
+HC did not. Thus, stressor intensity and the resulting context dependence of anxiety may
+represent interconnected determinants of serotonergic involvement in anxiety regulation.
+
+### A downstream dopaminergic component of DRN-dependent anxiety
+
+Our whole-brain activity analysis identified dopaminergic cluster 4/5 of the ZBrain atlas as a candidate region associated with DRN-dependent anxiolysis. Although this
+analysis does not establish a causal role in anxiolysis for this population, it suggests that
+dopaminergic circuits may contribute to the downstream effects of the DRN. Consistent with
+this hypothesis, D1 receptor blockade abolished the anxiolytic effect of DRN ablation in our
+model.
+
+Previous studies have similarly implicated dopaminergic signaling in anxiety
+regulation. Patients with generalized41 and social anxiety42 disorders exhibit reduced dopamine
+transporter availability, suggesting diminished dopaminergic tone. In rodents, threatening
+stimuli suppress the activity of midbrain dopaminergic neurons, whereas similar location
+neurons become more active during exploration of aversive environments43,44.
+
+D1 receptor signaling has likewise been repeatedly linked to anxiety, although its
+effects appear to depend strongly on the anatomical circuit and behavioral context45–48. While
+
+systemic43, cortical49, or amygdalar45 D1 receptor antagonism has produced anxiolytic effects
+in some studies, antagonism within the midbrain50 or striatum47 is predominantly anxiogenic.
+Similarly, D1 receptor blockade abolishes the anxiolytic effects of both adenylyl cyclase 5
+deficiency48 and neurotensin administration50, further supporting a context-dependent role of
+D1 signaling in anxiety regulation.
+
+### Conclusion
+
+Together, our findings identify stress intensity as a previously unrecognized
+determinant of serotonergic recruitment during anxiety and support a downstream contribution
+of dopaminergic signaling to DRN-dependent anxiety. By demonstrating that distinct stress
+histories recruit different neurochemical mechanisms, our study provides a framework for
+understanding the biological heterogeneity of anxiety and the variable efficacy of serotonergic
+treatments.
+
+## MATERIALS AND METHODS
+
+### Animals
+
+Experiments were performed using larval transgenic nacre mifta -/- zebrafish51
+(Danio rerio) carrying the Tg(tph2:Gal4; UAS:nitroreductase-mCherry) transgene and aged 6–
+16 days post fertilization (dpf). This transgenic line expresses the bacterial nitroreductase
+(NTR) enzyme together with mCherry selectively in serotonergic neurons of the dorsal raphe
+nucleus (DRN), enabling their chemogenetic ablation following metronidazole treatment52.
+
+Fish were maintained at 28°C under a 10 h light/14 h dark photoperiod and fed
+commercial flake food (TetraMin) twice daily. Larvae were group-housed (40–60 fish per tank)
+in mesh-bottom nursery tanks within a recirculating aquatic system (Techniplast). All
+experimental procedures were approved by the Danish Animal Experiments Inspectorate
+(permit no. 2023-15-0201-01493).
+
+### Hydrocortisone treatment
+
+Hydrocortisone (HC) treatment at different concentrations was used to model
+different stress intensities. Fish were exposed to either 0.5 μM (low-HC) or 1 μM (high-HC)
+hydrocortisone, representing lower- and higher-intensity HC treatment, respectively.
+Concentrations were selected based on previous studies53 and experiments performed in our
+laboratory54.
+
+Hydrocortisone (H4881-1G, Sigma-Aldrich) was prepared as 1 mM stock
+aliquots in fish water, stored at −18°C, and freshly diluted in fish water to the required working
+concentration immediately before each treatment. Fish received two 20-minute HC exposures
+daily, each followed by a 20-minute washout in fish water. In Experiment 1, treatments were
+administered daily from 6 to 13 dpf. In all subsequent experiments, fish received HC treatment
+only at 6 dpf.
+
+### Chemogenetic DRN ablation
+
+Serotonergic neurons of the dorsal raphe nucleus (DRN) were selectively ablated
+using the nitroreductase/metronidazole (NTR/MTZ) system. Nitroreductase-expressing
+Tg(tph2:Gal4; UAS:nitroreductase-mCherry) larvae were exposed to 5 mM metronidazole
+(MTZ; Merck) dissolved in fish water, whereas their mCherry-negative siblings received the
+same MTZ treatment as sham controls.
+
+Fish were exposed to MTZ overnight before behavioral testing. During MTZ
+exposure, larvae were maintained in 200 mL aluminum foil-covered Petri dishes to protect the
+light-sensitive compound from degradation. The ablation protocol was optimized and validated
+in our previous study11.
+
+### Drugs
+
+Haloperidol and SCH23390 (Sigma-Aldrich) were dissolved in 0.01% dimethyl
+sulfoxide (DMSO) and prepared as 0.1 mM stock solutions. Stock solutions were stored as
+aliquots at −20°C and freshly diluted to their working concentrations immediately before each
+experiment. The final concentrations used were 1 µM haloperidol and 10 µM SCH23390.
+
+### Swimming plus-maze test
+
+The swimming plus-maze (SPM) is a high-throughput behavioral assay that
+measures anxiety-like surface avoidance in larval zebrafish developed by ZKV28. The
+apparatus consisted of a plus-shaped platform with two shallow (length x width x depth: 10 ×
+8 × 2.5 mm) and two deep (length x width x depth : 10 × 8 × 5 mm) arms connected by a central
+zone. To manipulate the aversiveness of the testing environment, platforms were 3D printed
+from either white resin (standard SPM) or translucent resin (aversive SPM).
+
+Behavioral testing was conducted in a dark room under uniform bottom
+illumination provided through a diffuser by a white and an infrared LED light sources and. All
+behavioral tests were conducted at 28 °C in a temperature-controlled room, after 1 pm.
+Individual fish were transferred from their home tank to the center of the maze, and swimming
+behavior was recorded for 6 min at 5 frames. s⁻¹ using a Basler ace2 camera fitted with a 35
+mm lens and a long-pass infrared filter. The setup consisted of 12 adjacent SPM platforms so
+that 12 fish were recorded simultaneously. Anxiety-like behavior was quantified as the time
+spent in, number and first latency of entries to the shallow arms, while mean swimming velocity
+was used as a measure of locomotor activity.
+
+### Immunohistochemistry
+
+Because ERK is rapidly phosphorylated following neuronal activation, brain
+activity during the SPM testing was assessed by immunohistochemical detection of
+phosphorylated and total extracellular signal-regulated kinase (pERK and tERK, respectively)
+in all experiments. The staining protocol was adapted from Randlett et al.31.
+
+Immediately after behavioral testing, larvae were euthanized and fixed overnight
+at 4°C in ice-cold 10% PFAT (10% paraformaldehyde containing 0.25% Triton X-100).
+Samples were subsequently stored in PBST (PBS containing 0.25% Triton X-100) at 4°C for
+at least one month to ensure adequate tissue permeabilization.
+
+For immunostaining, samples were permeabilized in 0.05% Trypsin-EDTA
+(25200-056, Thermo Fisher Scientific) for 45 min on ice with gentle agitation, washed three
+times for 5 min in PBST, and incubated for 1 h at room temperature in blocking solution
+containing 2% normal goat serum (NGS), 1% bovine serum albumin (BSA; A9647, SigmaAldrich), and 1% dimethyl sulfoxide (DMSO; D8418, Sigma-Aldrich) prepared in PBST.
+
+Primary antibodies were diluted in blocking solution and applied for 72 h at 4°C
+(mouse anti-ERK, L34F12, Cell Signaling Technology, 1:300; rabbit anti-pERK, D13.14.4E,
+Cell Signaling Technology, 1:600). Following five 5-min washes in PBST, samples were
+incubated overnight at 4°C with Alexa Fluor 633 goat anti-mouse IgG and Alexa Fluor 488
+
+goat anti-rabbit IgG secondary antibodies (Thermo Fisher Scientific; both 1:600). After three
+additional 5-min washes in PBST, samples were stored at 4°C until confocal imaging.
+
+### Confocal microscopy
+
+Before imaging, samples were washed in artificial fish water (AFW) and
+mounted ventral side down in 2% low-melting-point agarose within silicone imaging chambers
+on microscope slides. Whole-brain image stacks were acquired using a Zeiss LSM700 laserscanning confocal microscope (Carl Zeiss AG) equipped with a W N-Achroplan 10×/0.3 W
+M27 objective. Images were acquired using 488 nm and 639 nm diode lasers at 16-bit depth
+with an xy resolution of 0.63 µm pixel⁻¹ and a z-step of 7.18 µm. The laser intensity, gain and
+zoom factors were kept constant, and image stacks were acquired in LineSequential mode.
+
+### Experimental design
+
+### Experiment 1
+
+To establish a hydrocortisone (HC)-based model of graded stress exposure, larvae
+received vehicle, 0.5 µM HC (low-HC), or 1 µM HC (high-HC) twice daily from 6 to 13 dpf.
+Behavioral testing was performed before treatment (6 dpf) and subsequently at 8, 10, 12, and
+14 dpf using separate sets of fish at each time point. An additional independent cohort was
+included to replicate the behavioral effects observed following a single day of low-HC
+exposure.
+
+### Experiment 2
+
+To investigate the contribution of the dorsal raphe nucleus (DRN) to HC-induced
+anxiety, fish were assigned to six experimental groups comprising DRN-intact and DRNablated larvae exposed to vehicle, low-HC (0.5 µM), or high-HC (1 µM). Following genotypebased sorting, larvae received two 20-min HC treatments at 6 dpf, followed by chemogenetic
+DRN ablation overnight. Behavioral testing was performed the following day using the
+swimming plus-maze (standard followed by aversive configuration). Whole-body samples
+were collected immediately after behavioral testing for pERK/tERK immunohistochemistry.
+An additional independent cohort was included to replicate the behavioral effects of DRN
+ablation following low-HC treatment.
+
+### Experiment 3
+
+To determine whether dopamine receptor signaling mediates the anxiolytic effects
+of DRN ablation, larvae were assigned to seven experimental groups: DRN-intact control +
+vehicle, DRN-intact low-HC + vehicle, haloperidol, or SCH23390, and DRN-ablated low-HC
++ vehicle, haloperidol, or SCH23390. Larvae received two 20-min low-HC treatments at 6 dpf,
+followed by overnight DRN ablation. Behavioral testing was conducted in the standard
+swimming plus-maze the following day. Pharmacological treatments (vehicle, haloperidol, or
+SCH23390) were administered by bath application for 30 min before behavioral testing,
+followed by a 1-minute wash-out in 6 well-plates.
+
+### Data analysis
+
+### Behavioral data
+
+Sample sizes were estimated based on an expected effect size of 0.4 for anxietylike behavior, derived from previous chronic unpredictable stress experiments, assuming a oneway ANOVA with three experimental groups.
+
+All statistical analyses were performed in R (R Foundation for Statistical
+Computing, Vienna, Austria55). To obtain a composite measure of anxiety-like behavior in the
+swimming plus-maze (SPM), an anxiety index was calculated by combining three behavioral
+variables11,54: latency to enter the shallow arms, frequency of shallow arm entries, and time
+spent in the shallow arms. Individual variables were first scaled, after which the anxiety score
+was calculated as:
+
+𝑎𝑛𝑥𝑖𝑒𝑡𝑦 𝑖𝑛𝑑𝑒𝑥 =
+
+The anxiety index was used as the primary dependent variable in all analyses.
+The effects of hydrocortisone treatment were assessed using two-way ANOVA, whereas the
+combined effects of previous stress exposure, current stress conditions, and DRN ablation were
+analyzed using three-way ANOVA, including interaction terms. Pairwise comparisons were
+performed using estimated marginal means (emeans). In cases where the magnitude of group
+variability changed along with group differences, two-group comparisons were performed
+using the Brunner–Munzel test.
+
+Data are presented as mean ± standard error of the mean (SEM). Statistical
+significance was defined as P < 0.05.
+
+### Whole-brain activity mapping
+
+Whole-brain neuronal activity mapping (MAP-map) was performed using a
+modified version of the pipeline developed by Randlett et al.31. The analysis comprised image
+registration, voxel-wise comparison of pERK/tERK activity, and anatomical quantification.
+
+### Image registration and preprocessing
+
+Individual brain scans were registered using the Computational Morphometry
+Toolkit (CMTK)56 to a 7 dpf reference brain. Initial registrations were performed by registering
+the tERK channel of each fish against the reference brain of the zbrain atlas using the CMTK
+command-line interface (parameters: `-T 16 -X 52 -C 8 -G 80 -R 3 -A '--accuracy 0.4' -W '-accuracy 1.6'`). The four highest-quality registrations were used to generate a study-specific
+average tERK template, to which all remaining brains were subsequently registered. Registered
+image stacks were preprocessed in FIJI/ImageJ57,58 using the 31
+PrepareStacksForMAPMapping.ijm macro , including resampling (300 × 679 × 80) and twodimensional (xy) Gaussian filtering.
+
+### MAP-map generation
+
+Voxel-wise comparisons of pERK/tERK activity were performed in MATLAB
+using the MakeTheMAPMap.m function from the MAP-mapping pipeline31. Group differences
+were quantified using Mann–Whitney U-based Z-scores. Statistical significance was
+determined using false discovery rate (FDR) correction, with voxels exceeding the FDR
+threshold (0.005% false-positive rate in control voxels) considered significantly different.
+Significant voxels were assigned to intensity values corresponding to the median difference
+between groups (scaled from 0 to 65,535) and color-coded according to the direction of change
+(green, increased activity; magenta, decreased activity).
+
+### Regional quantification
+
+To quantify activity within each of the 293 regions of the Zbrain atlas, pERK and
+tERK average intensity were extracted from the registered brain scans using a custom-written
+
+−1x(𝑠𝑐𝑎𝑙𝑒𝑑 𝑠ℎ𝑎𝑙𝑙𝑜𝑤 𝑎𝑟𝑚 𝑓𝑟𝑒𝑞𝑢𝑒𝑛𝑐𝑦 + 𝑠𝑐𝑎𝑙𝑒𝑑 𝑠ℎ𝑎𝑙𝑙𝑜𝑤 𝑎𝑟𝑚 𝑡𝑖𝑚𝑒) + 𝑠𝑐𝑎𝑙𝑒𝑑 𝑠ℎ𝑎𝑙𝑙𝑜𝑤 𝑎𝑟𝑚 𝑙𝑎𝑡𝑒𝑛𝑐𝑦
+3
+
+Python script. Mean pERK/tERK ratii were calculated for each Z-Brain anatomical region
+across all animals.
+
+### Random Forest and pattern analysis
+
+To identify brain regions responsive to dorsal raphe nucleus (DRN) ablation and
+determine which of these were specifically associated with anxiolysis, we combined Random
+Forest (RF) classification with linear mixed models and pattern analysis.
+
+Random Forest is a permutation-based machine learning algorithm that identifies
+combinations of variables that best discriminate between predefined groups59. Separate RF
+models were constructed for the control vs low- and control vs high-HC treatment groups, each
+running 4000 permutations, to identify anatomical regions whose activity best distinguished
+DRN-ablated from DRN-intact larvae in each condition. Strongest predictors were chosen
+based on an inflection point analysis (inflection package) of permutation importance of
+variables (brain regions) (Supplementary Figure 3B). Regions identified by RF were
+subsequently classified as low-HC-specific, high-HC-specific, or shared between treatment
+groups.
+
+To determine whether DRN-responsive regions tracked behavioral rescue,
+regional pERK/tERK activity was analyzed using linear mixed models with DRN ablation as
+the explanatory variable within each HC treatment. Based on the direction and significance of
+the ablation effect based on post hoc contrasts (emeans package), brain regions were grouped
+according to their activity patterns across treatment conditions. Regions showing selective
+activity changes associated with anxiolysis in the low-HC condition were distinguished from
+those exhibiting shared or HC-independent response patterns.
+
+Finally, candidate substrates of DRN-dependent anxiolysis were identified as the
+intersection between regions strongly discriminating DRN ablation in the RF analysis and
+regions whose activity patterns tracked anxiolytic behavioral responses in the pattern analysis.
+
+## AUTHORS CONTRIBUTIONS
+
+Z.K.V & F.K. conceived the study and supervised; Z.K.V conducted the experiments, with help
+from J.V.M., L.J.F. & A.U.; Z.K.V analyzed the data, with some help from J.V.M; Z.K.V
+prepared the figures and wrote the original draft; F.K. and L.J.F. reviewed and edited the
+manuscript.
+
+## ACKNOWLEDGMENTS
+
+We thank Dr. Harold Burgess for generously sharing the transgenic Tg(Tph2:Gal4:UAS-NtrmCherry) line. We thank the expert staff from the Core Facility for Integrated Bioimaging
+(CFIM/CFIB) at UCPH for training and guidance with microscopy image acquisition. This
+work was funded by the Lundbeck Foundation (Ascending Investigator grant to F.K.).
+
+## CONFLICT OF INTEREST
+
+The authors declare no conflict of interest.
+
+## REFERENCES
+
+1. 2021 Global Burden of Disease (GBD). (2025).
+2. Santomauro, D. F. et al. Updated trends in the global prevalence and burden of mental
+disorders, 1990–2023: a systematic analysis for the Global Burden of Disease Study
+2023. The Lancet 407, 2040–2064 (2026).
+
+3. Baxter, A. J., Scott, K. M., Vos, T. & Whiteford, H. A. Global prevalence of anxiety
+disorders: a systematic review and meta-regression. Psychol Med 43, 897–910 (2013).
+4. Leichsenring, F., Steinert, C., Rabung, S. & Ioannidis, J. P. A. The efficacy of
+psychotherapies and pharmacotherapies for mental disorders in adults: an umbrella
+review and meta-analytic evaluation of recent meta-analyses. World Psychiatry 21, 133–
+145 (2022).
+5. Sartori, S. B. & Singewald, N. Novel pharmacological targets in drug development for
+the treatment of anxiety and anxiety-related disorders. Pharmacology & Therapeutics
+204, 107402 (2019).
+6. Griebel, G. & Holmes, A. 50 years of hurdles and hope in anxiolytic drug discovery. Nat
+Rev Drug Discov 12, 667–687 (2013).
+7. Booij, L., Tremblay, R., Szyf, M. & Benkelfat, C. Genetic and early environmental
+influences on the serotonin system: consequences for brain development and risk for
+psychopathology. Journal of Psychiatry & Neuroscience 40, 5–18 (2015).
+8. Bandelow, B., Michaelis, S. & Wedekind, D. Treatment of anxiety disorders. Dialogues
+in Clinical Neuroscience 19, 93–107 (2017).
+9. Deakin, J. F. W. & Graeff, F. G. 5-HT and mechanisms of defence. J Psychopharmacol
+5, 305–315 (1991).
+10. Paul, E. D. & Lowry, C. A. Functional topography of serotonergic systems supports the
+Deakin/Graeff hypothesis of anxiety and affective disorders. J Psychopharmacol 27,
+1090–1106 (2013).
+11. Varga, Z. K., Golla, A. & Kermen, F. Early life chronic stress-disrupted activity of the
+dorsal raphe nucleus selectively drives behavioral impairments. Commun Biol 9, 642
+(2026).
+12. Waider, J. et al. Genetically driven brain serotonin deficiency facilitates panic-like escape
+behavior in mice. Transl Psychiatry 7, e1246–e1246 (2017).
+13. Angoa-Pérez, M. et al. Mice genetically depleted of brain serotonin do not display a
+depression-like behavioral phenotype. ACS Chem Neurosci 5, 908–919 (2014).
+14. Serretti, A., Calati, R., Mandelli, L. & De Ronchi, D. Serotonin transporter gene variants
+and behavior: a comprehensive review. Curr Drug Targets 7, 1659–1669 (2006).
+15. Leichsenring, F., Steinert, C., Rabung, S. & Ioannidis, J. P. A. The efficacy of
+psychotherapies and pharmacotherapies for mental disorders in adults: an umbrella
+review and meta‐analytic evaluation of recent meta‐analyses.
+https://doi.org/10.1002/wps.20941 doi:10.1002/wps.20941.
+16. Bystritsky, A. Treatment-resistant anxiety disorders. Mol Psychiatry 11, 805–814 (2006).
+17. Hale, M. W., Shekhar, A. & Lowry, C. A. Stress-related Serotonergic Systems:
+Implications for Symptomatology of Anxiety and Affective Disorders. Cell Mol
+Neurobiol 32, 695–708 (2012).
+18. Żmudzka, E., Sałaciak, K., Sapa, J. & Pytka, K. Serotonin receptors in depression and
+anxiety: Insights from animal studies. Life Sciences 210, 106–124 (2018).
+19. Haller, J., Baranyi, J., Bakos, N. & Halász, J. Social instability in female rats: effects on
+anxiety and buspirone efficacy. Psychopharmacology 174, 197–202 (2004).
+20. Haller, J., Halász, J. & Makara, G. B. Housing conditions and the anxiolytic efficacy of
+buspirone: the relationship between main and side effects. Behavioural Pharmacology
+11, 403–412 (2000).
+21. Varga, Z. K. et al. Conserved Serotonergic Background of Experience-Dependent
+Behavioral Responsiveness in Zebrafish ( Danio rerio ). J. Neurosci. 40, 4551–4564
+(2020).
+
+22. Tsuji, M., Takeda, H. & Matsumiya, T. Different effects of 5-HT1A receptor agonists
+and benzodiazepine anxiolytics on the emotional state of naive and stressed mice: a study
+using the hole-board test. Psychopharmacology 152, 157–166 (2000).
+23. Haller, J., Halász, J. & Majercsik, E. Psychosocial conditions and the efficacy of
+clinically available anxiolytics. Curr Drug Targets 5, 655–664 (2004).
+24. Lowry, C. A. et al. Serotonergic Systems, Anxiety, and Affective Disorder. Annals of the
+New York Academy of Sciences 1148, 86–94 (2008).
+25. Egan, R. J. et al. Understanding behavioral and physiological phenotypes of stress and
+anxiety in zebrafish. Behavioural Brain Research 205, 38–44 (2009).
+26. Lillesaar, C. The serotonergic system in fish. Journal of Chemical Neuroanatomy 41,
+294–308 (2011).
+27. Panula, P. et al. The comparative neuroanatomy and neurochemistry of zebrafish CNS
+systems of relevance to human neuropsychiatric diseases. Neurobiology of Disease 40,
+46–57 (2010).
+28. Varga, Z. K. et al. The swimming plus-maze test: a novel high-throughput model for
+assessment of anxiety-related behaviour in larval and juvenile zebrafish (Danio rerio). Sci
+Rep 8, 16590 (2018).
+29. Maximino, C., da Silva, A. W. B., Gouveia, A. & Herculano, A. M. Pharmacological
+analysis of zebrafish (Danio rerio) scototaxis. Progress in Neuro-Psychopharmacology
+and Biological Psychiatry 35, 624–631 (2011).
+30. Braun, D. et al. High-resolution tracking of unconfined zebrafish behavior reveals
+stimulatory and anxiolytic effects of psilocybin. Mol Psychiatry 29, 1046–1062 (2024).
+31. Randlett, O. et al. Whole-brain activity mapping onto a zebrafish brain atlas. Nat
+Methods 12, 1039–1046 (2015).
+32. Leung, L. C., Wang, G. X. & Mourrain, P. Imaging zebrafish neural circuitry from whole
+brain to synapse. Frontiers in Neural Circuits 7, (2013).
+33. Zhang, W. et al. Greater Physiological and Behavioral Effects of Interrupted Stress
+Pattern Compared to Daily Restraint Stress in Rats. PLoS One 9, e102247 (2014).
+34. Ryu, S. & De Marco, R. J. Performance on innate behaviour during early development as
+a function of stress level. Sci Rep 7, 7840 (2017).
+35. Martins, M. L. et al. Distinct acute stressors produce different intensity of anxiety-like
+behavior and differential glutamate release in zebrafish brain. Front Behav Neurosci 18,
+1464992 (2024).
+36. Korte, S. M. Corticosteroids in relation to fear, anxiety and psychopathology.
+Neuroscience & Biobehavioral Reviews 25, 117–142 (2001).
+37. Cheng, R.-K., Tan, J. X. M., Chua, K. X., Tan, C. J. X. & Wee, C. L. Osmotic Stress
+Uncovers Correlations and Dissociations Between Larval Zebrafish Anxiety
+Endophenotypes. Front Mol Neurosci 15, 900223 (2022).
+38. Castillo-Ramírez, L. A., Herget, U., Ryu, S. & De Marco, R. J. Early-life challenge
+enhances cortisol regulation in zebrafish larvae. Biol Open 13, bio061684 (2024).
+39. Li, H. et al. Generalized fear after acute stress is caused by change in neuronal cotransmitter identity. Science 383, 1252–1259 (2024).
+40. Szente, L. et al. Pre-trauma cognitive traits predict fear generalization and associated
+prefrontal functioning in a longitudinal rodent model. Neuropsychopharmacol. 51, 881–
+894 (2026).
+41. Lee, L. T. et al. Lower availability of striatal dopamine transporter in generalized anxiety
+disorder: A preliminary two-ligand SPECT study. International Clinical
+Psychopharmacology 30, 175–178 (2015).
+42. Schneier, F. R. et al. Dopamine Transporters, D2 Receptors, and Dopamine Release in
+Generalized Social Anxiety Disorder. Depress Anxiety 26, 411–418 (2009).
+
+43. Morel, C. et al. Midbrain projection to the basolateral amygdala encodes anxiety-like but
+not depression-like behaviors. Nat Commun 13, 1532 (2022).
+44. Lammel, S., Lim, B. K. & Malenka, R. C. Reward and aversion in a heterogeneous
+midbrain dopamine system. Neuropharmacology 76, 351–359 (2014).
+45. Bananej, M., Karimi-Sori, A., Zarrindast, M. R. & Ahmadi, S. D1 and D2 dopaminergic
+systems in the rat basolateral amygdala are involved in anxiogenic-like effects induced by
+histamine. J Psychopharmacol 26, 564–574 (2012).
+46. Nguyen, D., Alushaj, E., Erb, S. & Ito, R. Dissociative effects of dorsomedial striatum
+D1 and D2 receptor antagonism in the regulation of anxiety and learned approachavoidance conflict decision-making. Neuropharmacology 146, 222–230 (2019).
+47. Tong, Q. et al. D1 receptor-expressing neurons in ventral tegmental area alleviate mouse
+anxiety-like behaviors via glutamatergic projection to lateral septum. Molecular
+Psychiatry 28, 625 (2022).
+48. Kim, K.-S. et al. Adenylyl cyclase-5 activity in the nucleus accumbens regulates anxietyrelated behaior. J Neurochem 107, 105–115 (2008).
+49. Couderc, Y. et al. Dopamine transmission in the anterior insula shapes the neural coding
+of anxiety. 2024.10.25.620186 Preprint at https://doi.org/10.1101/2024.10.25.620186
+(2024).
+50. Ollmann, T. et al. Effect of D1- and D2-like Dopamine Receptor Antagonists on the
+Rewarding and Anxiolytic Effects of Neurotensin in the Ventral Pallidum. Biomedicines
+10, 2104 (2022).
+51. Lister, J. A., Robertson, C. P., Lepage, T., Johnson, S. L. & Raible, D. W. nacre encodes
+a zebrafish microphthalmia-related protein that regulates neural-crest-derived pigment
+cell fate. Development 126, 3757–3767 (1999).
+52. Mathias, J. R., Zhang, Z., Saxena, M. T. & Mumm, J. S. Enhanced Cell-Specific Ablation
+in Zebrafish Using a Triple Mutant of Escherichia Coli Nitroreductase. Zebrafish 11, 85–
+97 (2014).
+53. Best, C. & Vijayan, M. M. Cortisol elevation post-hatch affects behavioural performance
+in zebrafish larvae. Gen Comp Endocrinol 257, 220–226 (2018).
+54. Jiménez-Fernández, L., Varga, Z. K., Thurner, K. & Kermen, F. Organization,
+development, and plasticity of the serotonergic dorsal raphe nucleus projectome. bioRxiv
+2026.03.04.709518 (2026) doi:10.64898/2026.03.04.709518.
+55. RCoreTeam. R: A language and environment for statistical computing. R Foundation for
+Statistical Computing, Vienna, Austria. https://www.R-project.org/ (2019).
+56. Rohlfing, T. The Computational Morphometry Toolkit. (2011).
+57. Schindelin, J. et al. Fiji: an open-source platform for biological-image analysis. Nat
+Methods 9, 676–682 (2012).
+58. Schneider, C. A., Rasband, W. S. & Eliceiri, K. W. NIH Image to ImageJ: 25 years of
+image analysis. Nat Methods 9, 671–675 (2012).
+59. Svetnik, V. et al. Random forest: a classification and regression tool for compound
+classification and QSAR modeling. J Chem Inf Comput Sci 43, 1947–1958 (2003).
+
+## FIGURE LEGENDS
+
+Figure 1. Concentration-and duration-dependent effects of hydrocortisone stress on
+anxiety. A) Treatment and sampling design of Experiment 1. B) Top and intersection view of
+the swimming plus-maze anxiety test. C) Anxiety score ((shallow arm entries *-1 + shallow
+arm time *-1 + shallow arm latency)/3) that positively reflects anxiety before and after
+treatments of hydrocortisone. D) Radial plot of the behavioral phenotype. Mean velocity and
+
+variables of shallow arm activity (source variables of the anxiety score) at day 2. Note that
+shallow arm entries (frequency) and time is multiplied by -1 so that all shallow arm variables
+positively reflects anxiety. Variables are scaled and normed to the ctrl group. n=16 fish per
+SPM sampling point.
+
+Figure 2. Stress-experience-dependent effects of DRN ablation on anxiety and
+locomotion. A) Treatment and sampling design of Experiment 2. B) Anxiety score ((shallow
+arm entries *-1 + shallow arm time *-1 + shallow arm latency)/3) measured in standard (std)
+and high aversivity (av) SPM following hydrocortisone (no, low and high stress) and MTZ
+(sham or DRN ablation) treatments. Red borders and rectangles indicate DRN ablated groups.
+Different tones of similar colors indicate type/aversivity of the SPM test. C-D) Radial plot of
+the behavioral phenotype. Mean velocity and variables of shallow arm activity (source
+variables of the anxiety score) in low stress (C) and high stress (D) HC groups measured in
+standard (std, on the left) and high aversivity (av, on the right) SPM tests. Note that shallow
+arm entries (frequency) and time is multiplied by -1 so that all shallow arm variables positively
+reflects anxiety. Variables are scaled and normed to the ctrl group. n=17(HC ctrl / DRN), 18
+(HC ctrl / noDRN), 16 (HC low / DRN), 17 (HC low / noDRN), 16 (HC high / DRN), 16 (HC
+high / noDRN). Abbreviations: NTR (nitroreductase), HC (hydrocortisone), MTZ
+(metronidazole), std. (standard swimming plus-maze), av. (aversive swimming plus-maze),
+term (termination).
+
+Figure 3. Stress-experience-dependent effects of DRN ablation on brain activity. A)
+Representative images of brain activity based on pERK/tERK ratio following hydrocortisone
+(ctrl, low and high stress) and MTZ (sham or DRN ablation) treatments. B) Z-brain regions
+decreased (magenta) or increased (green) their activity in response to DRN ablation following
+hydrocortisone (ctrl, low and high stress) treatment based on MAP-MAP analysis. C) Average
+activity (mean pERK/tERK signal) of assessed Z-brain brain regions. Each individual line
+represents a brain region. Red borders indicate DRN ablation (noDRN groups). D) Alluvial
+plot of activity change in response to ablation. Stacked columns represent the percentages of
+brain areas of different response types (decreased activity, increased activity, no change) to
+ablation based on the result of a linear mixed model and post-hoc contrasts in each stress
+treatment group. Channels connecting response types between stress treatment groups consists
+of brain regions that similarly changed their activity among groups (ablation*stress treatment).
+The thickness of channels represents the proportion of a pattern. E). Design of sorting anxietyaligned brain regions with the combined use of Random Forest (RF) clustering, linear mixed
+models (LMM) and consecutive pattern analysis. F) Permutation importance of brain regions
+in clustering subjects to DRN or to noDRN groups. Axis X and Y show the permutation-based
+importance in clustering in low and high HC treatment groups, respectively. Yellow vs magenta
+dots represent above-threshold predictors that selectively appear either in low or high HC
+groups, respectively. Dark red dots show shared predictors of ablation that appear in both HC
+groups. G) Pattern analysis based on the results of linear mixed models. Changes in anxiety or
+in brain activity in response to DRN ablation are indicated by grey (decrease), orange (increase)
+or blank (no change) squares in ctrl, low and high HC conditions. The abundance (number of
+brain regions) of each pattern is indicated on the right. Red dotted line circles the pattern of
+
+changes in anxiety and anxiety-correlated regions, showing either a negative or a positive
+relationship. H) Brain regions of low-HC selective, ablation-responsive cluster (left) and the
+anxiety-aligned cluster (right). Regions in the intersection of the two clusters are circled with
+red dashed line. I) Anxiolysis-aligned regions (orange/red) and those which are also strong
+predictors of DRN ablation (red) represented on a reference brain. J-K) Average activity (mean
+pERK/tERK signal) of the dopaminergic cluster 4/5 and the oxytocinergic cluster 4.
+Abbreviations: HC (hydrocortisone)
+
+Figure 4. Dopaminergic mediators of serotonergic anxiety. A) Treatment and sampling
+design of Experiment 3. B) Anxiety score (SPM) following HC treatment and/or ablation and
+the acute application of vehicle, SCH23390 or haloperidol. C) Radial plot of the behavioral
+phenotype. Mean velocity and variables of shallow arm activity (source variables of the anxiety
+score) in low stress followed by sham/or DRN ablation and SCH23390 treatment. Note that
+shallow arm entries (frequency) and time is multiplied by -1 so that all shallow arm variables
+positively reflects anxiety. Variables are scaled and normed to the ctrl group. n=6(HC ctrl /
+DRN / D vehicle), 20 (HC low / DRN / D vehicle), 17 (HC low / DRN / D D1), 10 (HC low /
+DRN / D D2), 24 (HC low / noDRN / D vehicle), 15 (HC low / noDRN / D D1), 18 (HC low /
+noDRN / D D2) Abbreviations: NTR (nitroreductase), HC (hydrocortisone), MTZ
+(metronidazole), SPM (swimming plus-maze), D (dopaminergic treatment), V (vehicle), D1
+(SCH23390), D2 (haloperidol).
+
+Supplementary Figure 1. Concentration-and duration-dependent effects of
+hydrocortisone stress on anxiety and locomotion. A-C) Time spent in (A), frequency (B)
+and latency (C) of entries to the shallow arms of the SPM before and after treatments of
+hydrocortisone. D-E) Confidence intervals of the hydrocortisone effect on anxiety (D) and
+mean velocity (E) compared to baseline sampling. F-J) Results of an independent confirmation
+experiment of HC-induced (0 vs 0.5 μM) anxiety on day 2 in the SPM. n=30 fish/ group.
+
+Supplementary Figure 2. Stress-experience-dependent effects of DRN ablation on anxiety
+and locomotion. A-D) Time spent in (A), frequency (B) and latency (C) of entries to the
+shallow arms, and mean swimming speed (D) measured in standard (std) and high aversivity
+(av) SPM following hydrocortisone (no, low and high stress) and MTZ (sham or DRN ablation)
+treatments. Red borders and rectangles indicate DRN ablated groups. Different tones of similar
+colors indicate type/aversivity of the SPM test. D-F) Anxiety index shown regardless of SPM
+type measured in all SPM following hydrocortisone (no, low and high stress) and MTZ (sham
+or DRN ablation) treatments. E-F) 95% confidence intervals of difference in anxiety index in
+stress vs corresponding (same genotype) unstressed groups (E) and ablated vs corresponding
+(same stress) non-ablated groups (F) regardless of SPM types. Group differences are
+considered significant if the error bars of the confidence interval do not cross the dotted line
+G-H) 95% confidence intervals of difference in mean swimming speed in stress vs
+corresponding (same genotype) unstressed groups (G) and ablated vs corresponding (same
+stress) non-ablated groups (H) regardless of SPM types. Group differences are considered
+significant if the error bars of the confidence interval do not cross the dotted line D-H) Results
+of an independent confirmation experiment of HC-induced (0 vs 0.5 μM) anxiety and DRN
+ablation-induced (DRN vs noDRN) anxiolysis on day 2 in the standard SPM. Fish numbers:
+n=31(HC ctrl/DRN), 39(HC ctrl/noDRN), 32(HC low/DRN), 41(HC low/noDRN).
+
+Supplementary Figure 3. Stress-experience-dependent effects of DRN ablation on brain
+activity. A) ROC curve of clustering accuracy of Random Forest clustering analysis in low
+(gold) and high (magenta) HC treatment groups. B) Permutation importance of all assessed
+brain regions in classifying subjects to DRN and noDRN groups in low and high HC
+treatments. Red dashed lines indicate a threshold for significant predictors (left of the line)
+based on inflection point analysis. C) Delineation of main central nervous system subdivisions
+in the atlas. D) Most important predictor regions for DRN- ablation in low (left), high (middle)
+and both (right) HC treatments.
+
+Supplementary Figure 4. Dopaminergic mediators of serotonergic anxiety. A–D) Time
+spent in the shallow arm (A), number (B) and latency (C) of entries into the shallow arm, and
+mean swimming speed (D) in the SPM following HC treatment and/or DRN ablation and acute
+treatment with vehicle, SCH23390, or haloperidol. Abbreviations: NTR (nitroreductase), HC
+(hydrocortisone), MTZ (metronidazole), D (dopaminergic treatment), V (vehicle), D1
+(SCH23390), D2 (haloperidol).
