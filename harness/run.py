@@ -233,7 +233,7 @@ def build_jobs(args):
                         continue  # T4 runs only on the planted-error subset
                     if task == "T4" and variant == "control" and not args.t4_control_all and cond not in control_conds:
                         continue  # Lean design: control copies only for the conditions in the design file
-                    for s in range(args.samples):
+                    for s in range(args.sample_offset, args.sample_offset + args.samples):
                         jobs.append({"cond": cond, "paper": paper, "task": task, "variant": variant, "sample": s})
     random.Random(args.seed).shuffle(jobs)  # seeded randomised run order
     return jobs
@@ -266,7 +266,7 @@ def cmd_run(args):
     timeout, retries = d["timeout_s"], d["retries"]
 
     jobs = build_jobs(args)
-    log = RUNS / f"{args.target}.jsonl"
+    log = (RUNS / args.out_tag if args.out_tag else RUNS) / f"{args.target}.jsonl"
     seen = done_ids(log)
     for j in jobs:
         j["run_id"] = run_id(args.target, j["cond"], j["paper"], j["task"], j["variant"], j["sample"])
@@ -292,7 +292,7 @@ def cmd_run(args):
     if args.target != "local":
         if not t["api_key"]:
             sys.exit(f"{t['key_env']} is not set in .env")
-    RUNS.mkdir(exist_ok=True)
+    log.parent.mkdir(parents=True, exist_ok=True)
     lock = threading.Lock()
 
     def work(j):
@@ -340,6 +340,8 @@ def main():
     r.add_argument("--papers", default="all", help="comma list of paper ids or 'all'")
     r.add_argument("--samples", type=int, default=None, help="default from config/design.json")
     r.add_argument("--seed", type=int, default=None, help="global seed; default from config/design.json (set in PREREGISTRATION.md)")
+    r.add_argument("--out-tag", default="", help="write to runs/<tag>/<target>.jsonl (use 'pilot' for pilot runs)")
+    r.add_argument("--sample-offset", type=int, default=0, help="first sample index (use 1 for a fresh re-pilot)")
     r.add_argument("--t4-control-all", action="store_true", help="also run T4 control copies for every condition (ablations)")
     r.add_argument("--temperature", type=float, default=None, help="override config; negative = omit the parameter")
     r.add_argument("--max-output-tokens", type=int, default=None)

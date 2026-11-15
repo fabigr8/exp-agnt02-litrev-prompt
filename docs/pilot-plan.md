@@ -60,11 +60,11 @@ Samples are small, so report the counts next to every number. A threshold miss t
 | Judge for the Gemini target (needed for the main run, not for the pilot) | you | open |
 | Model training cut-off dates recorded | you | open |
 | Agreement thresholds confirmed, set size confirmed (section 4, 3) | you | open |
-| Harness flags `--out-tag` (write pilot outputs to a separate file) and `--sample-offset` (fresh samples for the re-pilot) | me | not built |
-| `scoring/judge.py`: runs the T2, T3 and T4 judge prompts (T2 template section 6, rubric doc section 4.4, T4 template section 6), validates the JSON output, retries, shuffles and blinds, strips strategy labels | me | not built |
-| `scoring/score_T2_exact.py`: scores `exact` and `exact_numeric_tolerance` questions | me | not built |
-| `scoring/make_human_sheets.py` and `scoring/agreement.py` (kappa, correlation, counts) | me | not built |
-| `scoring/aggregate.py`: per-condition and per-paper tables | me | not built (needed for the main run) |
+| Harness flags `--out-tag` (write pilot outputs to a separate file) and `--sample-offset` (fresh samples for the re-pilot) | me | built, tested with a stubbed judge |
+| `scoring/judge.py`: runs the T2, T3 and T4 judge prompts (T2 template section 6, rubric doc section 4.4, T4 template section 6), validates the JSON output, retries, shuffles and blinds, strips strategy labels | me | built, tested with a stubbed judge |
+| `scoring/score_T2_exact.py`: scores `exact` and `exact_numeric_tolerance` questions | me | built, tested with a stubbed judge |
+| `scoring/make_human_sheets.py` and `scoring/agreement.py` (kappa, correlation, counts) | me | built, tested with a stubbed judge |
+| `scoring/aggregate.py`: per-condition and per-paper tables | me | built, tested with a stubbed judge |
 
 ## 7. Order of work
 

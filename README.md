@@ -25,3 +25,16 @@ python3 -m unittest discover -s tests # validator self-tests (fictional fixtures
 ```
 
 Each prints errors and warnings per file, lists the checks that stay manual, and exits 1 on any error. Key files go in `data/answer_keys/T2/` and `data/answer_keys/T3/`, planted logs in `data/planted/<id>.json` with the modified text at `data/planted/<id>-mod.txt` (paths per the templates; the protocol doc's flatter `data/answer_keys/<id>.json` is superseded).
+
+## Pilot and scoring tools
+
+```bash
+python3 harness/run.py run --target haiku --out-tag pilot --conditions C0,C1,C7,C9 --papers the-01,emp-01 --samples 1
+python3 scoring/judge.py --target haiku --tag pilot --dry-run          # judge model from config/models.json
+python3 scoring/score_T2_exact.py --target haiku --tag pilot            # exact/numeric T2 questions, no LLM
+python3 scoring/make_human_sheets.py --target haiku --tag pilot         # blinded CSV sheets for you to score
+python3 scoring/agreement.py --tag pilot                                 # judge vs human, after you filled the sheets
+python3 scoring/aggregate.py --tag pilot --targets haiku                 # metrics tables in analysis/
+```
+
+See `docs/pilot-plan.md`. `--sample-offset 1` gives fresh samples for the re-pilot.
