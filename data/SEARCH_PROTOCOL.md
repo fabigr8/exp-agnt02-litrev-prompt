@@ -1,6 +1,6 @@
 # Paper search protocol (written before any searching)
 
-Implements protocol sections 1.1-1.6 (`docs/paper-selection-and-answer-key-protocol.md`). Status: v1.0, committed before the first search.
+Implements protocol sections 1.1-1.6 (`docs/paper-selection-and-answer-key-protocol.md`). Status: v1.1 (v1.0 committed before the first search; amended once, see changelog).
 
 ## Targets
 
@@ -9,7 +9,7 @@ Implements protocol sections 1.1-1.6 (`docs/paper-selection-and-answer-key-proto
 ## Eligibility (screen every candidate; log every rejection in `data/selection_log.csv`)
 
 1. Full text freely available and **licence recorded and verified on the source page**: CC BY / CC BY-SA / CC0 / public domain (US federal works) / CC BY IGO. Exclude NC/ND licences and anything unclear, because the text is sent to third-party model APIs and excerpts may be published.
-2. Published 2025-01-01 to 2026-10-31. Prefer the most recent; at least 1 per category published in the last 12 months (since 2025-11-15). Newer than the models' training cut-offs is better; the closed-book probe decides.
+2. **Published 2026-11-02 to 2026-11-15 (the last two weeks before the search date; prefer the last 7 days).** Fresh papers are the contamination control: they post-date every model's training data. The closed-book probe still runs as a check. Record the exact publication or posting date. (Amended from v1.0, see changelog.)
 3. Category fit and length (clean-text tokens, estimated at ~1.33 x words): empirical 6k-15k, theory 8k-20k, review 15k-40k, report 40k-100k.
 4. Conventional heading structure (at most 1 unconventional per category, flagged).
 5. Cleanly extractable text; key results not only in figures or appendices.
@@ -28,7 +28,7 @@ Rules: final 4 papers per category come from 4 different slots (so at least 3 do
 
 ## Sources and query templates
 
-- Empirical, review: PLOS journals, eLife, Frontiers, BMC / other fully open-access journals (CC BY). Query: `"<slot topic>" open access CC BY <article type> 2026`, article type = research article / systematic review.
+- Empirical, review: PLOS journals, eLife, Frontiers, BMC / other fully open-access journals (CC BY). Query: `"<slot topic>" open access CC BY <article type> November 2026`, article type = research article / systematic review.
 - Theory: arXiv papers with a CC BY licence (check the arXiv abstract page licence line). Query: `arXiv CC BY <slot topic> theorem 2026`.
 - Report: US GAO, NIST, CBO (public domain); OECD, World Bank (CC BY IGO); EU Commission publications (CC BY 4.0). Query: `<slot topic> report <source> 2026 pdf`.
 - Search tool: web search (US-only index). Take results in rank order, skipping ineligible ones; take at most 3 eligible candidates per slot. Candidate collection is not a random sample of the literature; this is a stated limitation.
@@ -46,3 +46,7 @@ Rules: final 4 papers per category come from 4 different slots (so at least 3 do
 - Candidates come from one search engine, in rank order within slot, which favours popular results.
 - Recent papers may be new enough to avoid contamination but are harder to find in quantity; the probe, not the date, is the contamination test.
 - Licence data in search snippets is unreliable: nothing is accepted until the source page says so.
+
+## Changelog
+
+- **v1.1, 2026-11-15:** Date window changed from 2025-01-01 to 2026-10-31 (prefer recent) to **2026-11-02 to 2026-11-15**, at the experimenter's request, so that every paper post-dates all model training data. The "at least 1 per category in the last 12 months" rule is dropped as redundant. This change was made after one batch of 8 searches (empirical and theory slots) under v1.0. Those searches returned only snippets with unverified licences and no paper was recorded as a candidate or accepted, so no selection depended on the old window. The review and report slots had not been searched. Newly relevant limitation: the search index lags real publication dates, so very recent papers may be hard to surface; if a slot yields no eligible paper, widen it to the last 30 days and log that here.
