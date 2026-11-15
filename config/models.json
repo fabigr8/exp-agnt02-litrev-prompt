@@ -1,22 +1,21 @@
 {
   "defaults": {"temperature": 0.7, "max_output_tokens": 4096, "timeout_s": 600, "retries": 4},
   "targets": {
-    "haiku":  {"provider": "anthropic", "model_env": "HAIKU_MODEL",  "key_env": "ANTHROPIC_API_KEY"},
-    "sonnet": {"provider": "anthropic", "model_env": "SONNET_MODEL", "key_env": "ANTHROPIC_API_KEY"},
-    "openai": {"provider": "openai",    "model_env": "OPENAI_MODEL", "key_env": "OPENAI_API_KEY",
-               "base_url_env": "OPENAI_BASE_URL", "token_param": "max_completion_tokens"},
-    "gemini": {"provider": "gemini",    "model_env": "GEMINI_MODEL", "key_env": "GEMINI_API_KEY"},
-    "local":  {"provider": "openai",    "model_env": "LMSTUDIO_MODEL", "key_env": "LMSTUDIO_API_KEY",
+    "haiku":  {"provider": "openrouter", "model_env": "HAIKU_MODEL",  "key_env": "OPENROUTER_API_KEY"},
+    "sonnet": {"provider": "openrouter", "model_env": "SONNET_MODEL", "key_env": "OPENROUTER_API_KEY"},
+    "gpt":    {"provider": "openrouter", "model_env": "GPT_MODEL",    "key_env": "OPENROUTER_API_KEY"},
+    "gemini": {"provider": "openrouter", "model_env": "GEMINI_MODEL", "key_env": "OPENROUTER_API_KEY"},
+    "local":  {"provider": "openai",     "model_env": "LMSTUDIO_MODEL", "key_env": "LMSTUDIO_API_KEY",
                "base_url_env": "LMSTUDIO_BASE_URL", "token_param": "max_tokens"}
   },
   "judges": {
-    "primary": {"haiku": "gemini_judge", "sonnet": "gemini_judge", "openai": "sonnet", "local": "sonnet", "gemini": null},
+    "primary": {"haiku": "gemini", "sonnet": "gemini", "gpt": "sonnet", "local": "sonnet", "gemini": null},
     "second_judge_subset": "opus"
   },
   "judge_models": {
-    "gemini_judge": {"provider": "gemini", "model_env": "GEMINI_JUDGE_MODEL", "key_env": "GEMINI_API_KEY"},
-    "sonnet": {"provider": "anthropic", "model_env": "SONNET_MODEL", "key_env": "ANTHROPIC_API_KEY"},
-    "opus": {"provider": "anthropic", "model_env": "OPUS_MODEL", "key_env": "ANTHROPIC_API_KEY"}
+    "gemini": {"provider": "openrouter", "model_env": "GEMINI_MODEL", "key_env": "OPENROUTER_API_KEY"},
+    "sonnet": {"provider": "openrouter", "model_env": "SONNET_MODEL", "key_env": "OPENROUTER_API_KEY"},
+    "opus":   {"provider": "openrouter", "model_env": "OPUS_MODEL",   "key_env": "OPENROUTER_API_KEY"}
   },
-  "_note": "judges.primary.gemini is null on purpose: who judges the Gemini test model is undecided (see PREREGISTRATION.md). Judges are consumed by the scoring phase, not by harness/run.py."
+  "_note": "judges.primary.gemini is null on purpose: who judges the Gemini test model is undecided (see PREREGISTRATION.md). Judges are consumed by the scoring phase, not by harness/run.py. The second judge is optional in the Lean design (docs/deferred-ablations.md)."
 }

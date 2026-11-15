@@ -1,39 +1,53 @@
 # Pre-registration (DRAFT, not frozen)
 
-Fill every `TBD` and commit with tag `prereg-v1.0` **before the pilot is run**. After that, changes need a dated changelog entry at the bottom.
+Fill every `TBD` and commit with tag `prereg-v1.0` **before the pilot is run**. After that, changes need a dated changelog entry at the bottom. This file supersedes the sizes in `docs/` (the docs describe the original, larger design). What was dropped and how to add it back: `docs/deferred-ablations.md`.
 
-## Decisions already made (from handover)
+## Design: Lean (decided 2026-11-15)
 
-- Part 1 conditions: C0-C9, optional controls CF (length-matched filler) and CS (scrambled order).
-- Part 2: Three-Pass, Cornell with notes tool, enforced-skim THIEVES.
-- SOAR dropped as a near-duplicate of P2R/SQ3R (mention in post).
-- Tasks: T1 summary, T2 held-out QA, T3 key-fact extraction, T4 planted errors (8 papers).
-- Dataset: 4 categories, 4-5 papers each.
+| Item | Value |
+|------|-------|
+| Conditions | C0 baseline, C9 generic skim-then-read, CF length-matched filler, C1 SQ3R, C7 THIEVES, C8 SPE |
+| Tasks | T2 held-out QA, T3 key-fact extraction, T4 planted errors |
+| T4 copies | modified papers for all 6 conditions; unmodified control copies for C0 and C1 only |
+| Papers | 4: one empirical, one theory, one review, one long report; each from a different domain; published 2026-11-02 to 2026-11-15 (`data/SEARCH_PROTOCOL.md`) |
+| Samples | 2 per paper x condition x task |
+| Calls per model | 160 (T2 48, T3 48, T4 64), plus judge calls. 4 hosted models + 1 local model, about 800 test calls |
+| Analysis | Descriptive, per paper and per condition, each model compared only with itself. Four case studies; no category-level or significance claims. Report C0 vs C9 vs CF to separate structure from the generic instruction |
+| Dropped | C2-C6, CS, SOAR, T1 as a scored task, third sample, 16-paper design, Part 2 (see the deferred doc) |
 
-## Decided 2026-11-15
+## Models (all hosted models through OpenRouter, one API key; local via LM Studio)
 
-- Test targets: Haiku 5.5, Sonnet 5.5, a ChatGPT/OpenAI model, a Gemini model, and a local model via LM Studio. Each target is its own run, and conditions are compared only within the same target (Haiku vs Haiku, Sonnet vs Sonnet, and so on). No cross-model ranking.
-- All runs go through API keys in `.env` (template: `.env.example`). Exact model IDs are pinned there and recorded in every run log line.
-- Primary judges: Anthropic targets (Haiku, Sonnet) are judged by a Gemini model; the OpenAI target and the local target are judged by Sonnet 5.5.
-- Second judge on the 20% subset: Opus 5.5 (the option "Fable 5.2 or Opus 5.5, whichever isn't primary" left a choice, since neither is a primary judge; Opus is the cheaper one).
-- Samples: 3 per paper x condition x task. Papers: 4 per category (16 total).
+| Target key | Model slug | Notes |
+|------------|------------|-------|
+| `haiku` | `anthropic/claude-haiku-5.5` | slug from the OpenRouter page URL |
+| `sonnet` | `anthropic/claude-sonnet-5.5` | |
+| `gpt` | `openai/gpt-5.6-luna` | |
+| `gemini` | `google/gemini-4-argon` | |
+| `local` | TBD (name loaded in LM Studio) | OpenAI-compatible server on localhost |
+
+Slugs were copied from the URLs you gave and are not yet confirmed against the pages. Every run log line records the requested model and, for OpenRouter, the model and upstream provider that actually served the call. OpenRouter may route to different upstream providers over time; check this in the logs before comparing runs.
+
+## Judges (scoring phase; used for T3 and T4, and for T2 questions marked rubric or llm_judge)
+
+- Haiku and Sonnet outputs: judged by Gemini 4 Argon.
+- GPT and local outputs: judged by Sonnet 5.5.
+- Gemini output: **undecided** (TBD). Gemini judging itself would be self-judging.
+- Optional second judge on a small subset: Opus 5.5 (`anthropic/claude-opus-5.5`, slug unconfirmed).
 
 ## Still to decide
 
 | Item | Value | Notes |
 |------|-------|-------|
-| OpenAI model ID | TBD | The name "Luna" is not one I can map to a model ID; fill `OPENAI_MODEL` |
-| Gemini test model ID and Gemini judge ID | TBD | "Gemini 4" is not a model I can confirm; fill `GEMINI_MODEL` and `GEMINI_JUDGE_MODEL` |
-| Judge for the Gemini test target | TBD | Not specified. If the Gemini judge also judges the Gemini target, that is self-judging; pick another judge |
-| Local model name | TBD | Whatever is loaded in LM Studio; fill `LMSTUDIO_MODEL` |
-| Temperature (test models) | TBD (config default 0.7) | Judge: 0. Some newer models may reject the parameter; the harness can omit it |
-| Max output tokens | TBD (config default 4096) | Same for all conditions within a target |
-| Agreement thresholds | weighted kappa >= 0.6; T3 recall correlation >= 0.8 | Suggested values from the rubric doc; confirm |
-| Contamination rule | Flag if closed-book accuracy on T2 > 50%; replace the paper | Or "keep and report": choose one |
-| Global seed | TBD | |
-| C0 wording | TBD | Outline says "Read this paper and summarize it." for T1; for T2-T4 the baseline gets only the task instruction |
-| Primary analysis | Per-condition mean with CI, effect size vs. C0, C9 and CF; no significance claims | |
+| Local model name | TBD | |
+| Judge for the Gemini target | TBD | |
+| Global seed | TBD | `config/design.json` has seed 0 as a placeholder |
+| Temperature | TBD (config default 0.7) | Judge: 0. Some models may ignore or reject it |
+| Max output tokens | TBD (config default 4096) | Same for all conditions within a model |
+| Agreement thresholds | weighted kappa >= 0.6; T3 recall correlation >= 0.8 | Suggested values; confirm. Applied to a fixed small human-scored set (size TBD, decide before the pilot) |
+| Contamination rule | Fresh papers are the main control; closed-book probe optional | If run: flag a paper when closed-book T2 accuracy > 50% |
+| C0 wording | T1 task text "Read this paper and summarize it." is not used in the Lean design | C0 gets only the task prompt for T2-T4 |
+| Stage 2 | Optional | If more papers or ablations are added later, decide before seeing stage-1 results and record it here |
 
 ## Changelog
 
-(none)
+- 2026-11-15: Lean design adopted (cut from 10 conditions, 4 tasks, 3 samples, 16 papers). OpenRouter adopted as the API provider for hosted models. Earlier draft decisions (direct Anthropic/OpenAI/Google APIs, 4 papers per category, 3 samples) are superseded.

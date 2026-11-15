@@ -1,10 +1,10 @@
 # Paper search protocol (written before any searching)
 
-Implements protocol sections 1.1-1.6 (`docs/paper-selection-and-answer-key-protocol.md`). Status: v1.1 (v1.0 committed before the first search; amended once, see changelog).
+Implements protocol sections 1.1-1.6 (`docs/paper-selection-and-answer-key-protocol.md`). Status: v1.2 (v1.0 committed before the first search; amended twice, see changelog).
 
 ## Targets
 
-4 categories x 4 papers = 16 papers. Candidate pool: 8-12 per category (2-3 per domain slot below).
+4 categories x **1 paper** = 4 papers (Lean design; was 16). Candidate pool: 3-4 per category, each from a different domain slot below. If you collect more, the seeded draw picks among them.
 
 ## Eligibility (screen every candidate; log every rejection in `data/selection_log.csv`)
 
@@ -24,7 +24,7 @@ Implements protocol sections 1.1-1.6 (`docs/paper-selection-and-answer-key-proto
 | Review | clinical medicine (systematic review) | ecology / climate | neuroscience / psychology | engineering / materials |
 | Report | government audit or oversight | technical standards | energy / climate policy | development economics |
 
-Rules: final 4 papers per category come from 4 different slots (so at least 3 domains, at most 2 per domain, as the protocol requires).
+Rules: with 1 paper per category, each category's paper comes from one slot; use a different domain across categories where possible. (If the design grows back to 4 per category, they come from 4 different slots.)
 
 ## Sources and query templates
 
@@ -50,3 +50,4 @@ Rules: final 4 papers per category come from 4 different slots (so at least 3 do
 ## Changelog
 
 - **v1.1, 2026-11-15:** Date window changed from 2025-01-01 to 2026-10-31 (prefer recent) to **2026-11-02 to 2026-11-15**, at the experimenter's request, so that every paper post-dates all model training data. The "at least 1 per category in the last 12 months" rule is dropped as redundant. This change was made after one batch of 8 searches (empirical and theory slots) under v1.0. Those searches returned only snippets with unverified licences and no paper was recorded as a candidate or accepted, so no selection depended on the old window. The review and report slots had not been searched. Newly relevant limitation: the search index lags real publication dates, so very recent papers may be hard to surface; if a slot yields no eligible paper, widen it to the last 30 days and log that here.
+- **v1.2, 2026-11-15:** Design cut to Lean: 1 paper per category (4 total), candidate pool 3-4 per category. Candidate collection is done by the experimenter by hand (no collector scripts); screening and the seeded draw (`scoring/select_papers.py`, not yet written) still apply if more than one candidate per category is collected. The 2026-11-02 to 2026-11-15 window is unchanged.

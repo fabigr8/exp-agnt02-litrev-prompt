@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Run harness for the reading-strategy prompt experiment (Part 1, prompt-only).
 
-Zero third-party dependencies (stdlib only). Providers: anthropic, openai
-(also LM Studio via its OpenAI-compatible server), gemini.
+Zero third-party dependencies (stdlib only). Providers: openrouter (all hosted
+models), openai-compatible (LM Studio), plus direct anthropic and gemini clients (currently unused).
 
 Examples
   python harness/run.py list-prompts
-  python harness/run.py run --target sonnet --conditions C0,C1,C9 --tasks T1 \
-      --papers emp-01,emp-02 --samples 3 --dry-run
-  python harness/run.py run --target local --conditions all --tasks T1,T3 --papers all
+  python harness/run.py run --target sonnet --dry-run          # Lean design (config/design.json)
+  python harness/run.py run --target local --limit 5            # smoke test, first 5 pending jobs
+  python harness/run.py run --target gpt --conditions C0,C2 --tasks T2 --papers all   # an ablation later
 
 Prompt assembly (outline section 4):  [strategy block] + paper + task prompt.
 C0 has an empty strategy block (task prompt only).
@@ -37,6 +37,8 @@ PLANTED = ROOT / "data" / "planted"          # per docs/T4 section 3.1: <paper_i
 T2_KEYS = ROOT / "data" / "answer_keys" / "T2"
 RUNS = ROOT / "runs"
 CONFIG = ROOT / "config" / "models.json"
+DESIGN = ROOT / "config" / "design.json"
+OPENROUTER_URL = "https://openrouter.ai/api/v1"
 TASKS = ["T1", "T2", "T3", "T4"]
 T4_VARIANTS = ["modified", "control"]
 
@@ -58,12 +60,19 @@ def load_config():
     return json.loads(CONFIG.read_text())
 
 
+def load_design():
+    return json.loads(DESIGN.read_text())
+
+
 def resolve_target(cfg, name):
     t = dict(cfg["targets"][name])
     t["name"] = name
     t["model"] = os.environ.get(t["model_env"], "")
     t["api_key"] = os.environ.get(t.get("key_env", ""), "")
-    if t.get("base_url_env"):
+    if t["provider"] == "openrouter":
+        t["base_url"] = os.environ.get("OPENROUTER_BASE_URL", OPENROUTER_URL).rstrip("/")
+        t["token_param"] = "max_tokens"
+    elif t.get("base_url_env"):
         t["base_url"] = os.environ.get(t["base_url_env"], "").rstrip("/")
     return t
 
@@ -145,6 +154,10 @@ def call_openai(t, prompt, temperature, max_tokens, timeout):
     rt = (u.get("completion_tokens_details") or {}).get("reasoning_tokens")
     if rt is not None:
         extra["reasoning_tokens"] = rt
+    if d.get("provider"):  # OpenRouter: the upstream provider that served the call
+        extra["served_provider"] = d["provider"]
+    if d.get("model"):
+        extra["served_model"] = d["model"]
     return ch["message"].get("content") or "", u.get("prompt_tokens"), u.get("completion_tokens"), ch.get("finish_reason"), extra
 
 
@@ -164,7 +177,7 @@ def call_gemini(t, prompt, temperature, max_tokens, timeout):
     return text, u.get("promptTokenCount"), out, cand.get("finishReason"), extra
 
 
-PROVIDERS = {"anthropic": call_anthropic, "openai": call_openai, "gemini": call_gemini}
+PROVIDERS = {"anthropic": call_anthropic, "openai": call_openai, "openrouter": call_openai, "gemini": call_gemini}
 
 
 def call_with_retry(t, prompt, temperature, max_tokens, timeout, retries):
@@ -191,8 +204,13 @@ def run_id(target, cond, paper, task, variant, sample):
     return hashlib.sha256(s.encode()).hexdigest()[:16]
 
 
-def expand(arg, everything):
-    return everything if arg == "all" else [x.strip() for x in arg.split(",") if x.strip()]
+def expand(arg, everything, lean=None):
+    """'all' = everything available; 'lean' = the Lean design list; else a comma list."""
+    if arg == "all":
+        return everything
+    if arg == "lean":
+        return list(lean if lean is not None else everything)
+    return [x.strip() for x in arg.split(",") if x.strip()]
 
 
 def all_papers():
@@ -200,9 +218,11 @@ def all_papers():
 
 
 def build_jobs(args):
-    conds = expand(args.conditions, list_conditions())
+    design = load_design()
+    conds = expand(args.conditions, list_conditions(), design["conditions"])
     papers = expand(args.papers, all_papers())
-    tasks = expand(args.tasks, TASKS)
+    tasks = expand(args.tasks, TASKS, design["tasks"])
+    control_conds = set(design["t4_control_conditions"])
     jobs = []
     for task in tasks:
         variants = T4_VARIANTS if task == "T4" else ["original"]
@@ -211,6 +231,8 @@ def build_jobs(args):
                 for variant in variants:
                     if task == "T4" and variant == "modified" and not (PLANTED / f"{paper}-mod.txt").exists():
                         continue  # T4 runs only on the planted-error subset
+                    if task == "T4" and variant == "control" and not args.t4_control_all and cond not in control_conds:
+                        continue  # Lean design: control copies only for the conditions in the design file
                     for s in range(args.samples):
                         jobs.append({"cond": cond, "paper": paper, "task": task, "variant": variant, "sample": s})
     random.Random(args.seed).shuffle(jobs)  # seeded randomised run order
@@ -234,6 +256,9 @@ def done_ids(log):
 def cmd_run(args):
     cfg = load_config()
     load_env()
+    design = load_design()
+    args.samples = design["samples"] if args.samples is None else args.samples
+    args.seed = design["seed"] if args.seed is None else args.seed
     t = resolve_target(cfg, args.target)
     d = cfg["defaults"]
     temperature = d["temperature"] if args.temperature is None else (None if args.temperature < 0 else args.temperature)
@@ -309,12 +334,13 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list-prompts").set_defaults(fn=cmd_list_prompts)
     r = sub.add_parser("run")
-    r.add_argument("--target", required=True, choices=["haiku", "sonnet", "openai", "gemini", "local"])
-    r.add_argument("--conditions", default="all", help="comma list or 'all' (C0 is always available)")
-    r.add_argument("--tasks", default="T1", help="comma list of T1..T4 or 'all'")
+    r.add_argument("--target", required=True, choices=sorted(load_config()["targets"]))
+    r.add_argument("--conditions", default="lean", help="comma list, 'lean' (design file) or 'all' (every prompt file)")
+    r.add_argument("--tasks", default="lean", help="comma list of T1..T4, 'lean' (design file) or 'all'")
     r.add_argument("--papers", default="all", help="comma list of paper ids or 'all'")
-    r.add_argument("--samples", type=int, default=3)
-    r.add_argument("--seed", type=int, default=0, help="global seed (set in PREREGISTRATION.md)")
+    r.add_argument("--samples", type=int, default=None, help="default from config/design.json")
+    r.add_argument("--seed", type=int, default=None, help="global seed; default from config/design.json (set in PREREGISTRATION.md)")
+    r.add_argument("--t4-control-all", action="store_true", help="also run T4 control copies for every condition (ablations)")
     r.add_argument("--temperature", type=float, default=None, help="override config; negative = omit the parameter")
     r.add_argument("--max-output-tokens", type=int, default=None)
     r.add_argument("--workers", type=int, default=1, help="parallel calls; keep 1 for the local model")

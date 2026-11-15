@@ -2,17 +2,18 @@
 
 Do named reading-strategy prompts change how a model reads papers? See `docs/experiment-outline.md`.
 
-Status: Phase 0 (foundations). Open decisions in `PREREGISTRATION.md`. Reference checks in `docs/references-check.md`.
+Status: Lean design adopted (see `PREREGISTRATION.md`); papers not yet chosen. Dropped parts: `docs/deferred-ablations.md`. Reference checks: `docs/references-check.md`. The documents in `docs/` describe the original, larger design; where they differ, `PREREGISTRATION.md` wins.
 
 ## Running
 
 ```bash
-cp .env.example .env        # then fill in keys and model IDs
+cp .env.example .env        # fill in OPENROUTER_API_KEY and LMSTUDIO_MODEL
 python3 harness/run.py list-prompts
-python3 harness/run.py run --target sonnet --conditions all --tasks T1 --papers all --samples 3 --seed 0 --dry-run
+python3 harness/run.py run --target sonnet --dry-run     # Lean design from config/design.json
+python3 harness/run.py run --target sonnet --limit 5     # smoke test
 ```
 
-Targets: `haiku`, `sonnet`, `openai`, `gemini`, `local` (LM Studio). Output: `runs/<target>.jsonl`, resumable. Stdlib only, no installs.
+Targets: `haiku`, `sonnet`, `gpt`, `gemini` (all via OpenRouter) and `local` (LM Studio). Output: `runs/<target>.jsonl`, resumable. Stdlib only, no installs. Ablations later: `--conditions C0,C2,CS --t4-control-all`.
 
 ## Validating keys and planted-error logs
 

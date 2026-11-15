@@ -2,6 +2,8 @@
 
 One file per condition, used verbatim. C0 (baseline) has no file: its strategy block is empty, and T1 uses the task prompt "Read this paper and summarize it." (see `tasks/T1.md`). Task prompts are in `tasks/`.
 
+**Lean design runs only C0, C9, CF, C1, C7, C8** (`config/design.json`). The others are written but deferred: see `docs/deferred-ablations.md`.
+
 | ID | Condition | Notes |
 |----|-----------|-------|
 | C1 | SQ3R | Survey, Question, Read, Recite, Review |
