@@ -3,3 +3,4 @@ data/originals/
 __pycache__/
 .venv/
 .env
+.claude/
